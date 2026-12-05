@@ -155,7 +155,7 @@ namespace Portfolio.EditorTools
                 tools = "SolidWorks (VBA macro), 3D printing, laser cutting, ESP32 Arduino C++, Blender renders",
                 facts = new[] { ("Board", "Seeed XIAO ESP32-S3"), ("Connection", "Bluetooth LE gamepad with rumble"), ("Power", "LiPo, USB-C charging, soft-latch switch"), ("Height", "32 mm") },
                 explodedCaption = "Everything that fits inside: battery, charger, XIAO, power switch, vibration and joystick boards",
-                captions = { ["g1"] = "The enclosure in SolidWorks", ["g2"] = "Inside, from above", ["g3"] = "The printed parts", ["g4"] = "The first prototype, wired on the desk", ["g5"] = "The ball top: two halves and a key" },
+                captions = { ["g1"] = "The finished controller, printed and assembled", ["g2"] = "The enclosure in SolidWorks", ["g3"] = "Inside, from above", ["g4"] = "The printed parts", ["g5"] = "The first prototype, wired on the desk", ["g6"] = "The ball top: two halves and a key" },
                 links = new[] { ("Play the game", "https://zionbabila.github.io/claw-machine-web/") },
             },
             new Seed
@@ -263,6 +263,9 @@ namespace Portfolio.EditorTools
 
         /// <summary>Batch entry: import new projects (the claw machine and its controller), refreshing nothing else.</summary>
         public static void ImportOnly() => Run();
+
+        /// <summary>Batch entry: rebuild only the Claw Controller gallery (after adding a photo).</summary>
+        public static void RefreshClawController() => RefreshImages("ClawController");
 
         static Dictionary<string, Sprite> ImportSprites(string dir, string key)
         {

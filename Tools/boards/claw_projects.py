@@ -2,7 +2,7 @@
 # Usage: python claw_projects.py <folder with the game captures>
 #   captures: p_idle / p_move / p_drop2 / p_top .png, 1200 x 1500 frames grabbed from the WebGL build.
 import glob, os, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from board_style import paper, title_tag, leader, photo, place, save_slot
 
@@ -54,11 +54,13 @@ img.save(f"{os.path.dirname(os.path.abspath(__file__))}/../../Assets/_Portfolio/
 # ---------- Claw Controller: the product
 K = "ClawController"
 save_slot(render("12_assembly_front.png"), K, "cover", (1600, 1200))
-save_slot(render("40_solidworks_closed_trimetric.jpg", (900, 0, 2300, 1211)), K, "g1")
-save_slot(render("13_assembly_open_top.png"), K, "g2")
-save_slot(render("07_all_parts_print_layout.png"), K, "g3")
-save_slot(Image.open(f"{NOTES}/controller-prototype-wiring.jpg"), K, "g4")
-save_slot(render("10_ball_assembled.png", (250, 0, 1250, 1000)), K, "g5")
+# g1: the real printed controller (photo in G:/My Drive/PortfolioInbox/ClawController)
+save_slot(ImageOps.exif_transpose(Image.open("G:/My Drive/PortfolioInbox/ClawController/claw-controller-printed.jpg")), K, "g1")
+save_slot(render("40_solidworks_closed_trimetric.jpg", (900, 0, 2300, 1211)), K, "g2")
+save_slot(render("13_assembly_open_top.png"), K, "g3")
+save_slot(render("07_all_parts_print_layout.png"), K, "g4")
+save_slot(Image.open(f"{NOTES}/controller-prototype-wiring.jpg"), K, "g5")
+save_slot(render("10_ball_assembled.png", (250, 0, 1250, 1000)), K, "g6")
 
 img = paper(); title_tag(img, "Claw Controller")
 photo(img, f"{NOTES}/controller-prototype-wiring.jpg", (72, 270, 396, 842))

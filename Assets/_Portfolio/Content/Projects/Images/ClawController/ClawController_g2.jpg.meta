@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cd1ef7d0c3481f64fb8668bf9816900f
+guid: 5eda1c2b88e2eb64f8370892a4bb13c2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2383798203171114586
-    second: ClawController_g2_0
+      213: 7426084392543840876
+    second: ClawController_g1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ClawController_g2_0
+      name: ClawController_g1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1500
-        height: 1000
+        width: 1400
+        height: 1211
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6a175c30a2c0beed0800000000000000
-      internalID: -2383798203171114586
+      spriteID: c6ae5a1f860ce0760800000000000000
+      internalID: 7426084392543840876
       vertices: []
       indices: 
       edges: []
