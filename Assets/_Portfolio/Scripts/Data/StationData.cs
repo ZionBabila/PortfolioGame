@@ -39,6 +39,9 @@ namespace Portfolio
         public List<StationLink> links = new();
         [Tooltip("Project cards shown above the links; each opens a full-screen project page.")]
         public List<ProjectData> projects = new();
+        [Tooltip("Locked behind the CV code: visitors see the title, a note and a code box until they type a valid code. " +
+                 "One code unlocks every locked station and the CV.")]
+        public bool locked;
         [Tooltip("Per-profile text for the ?for=techart / ?for=design links.")]
         public List<StationVariant> variants = new();
 

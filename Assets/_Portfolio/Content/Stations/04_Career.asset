@@ -21,6 +21,7 @@ MonoBehaviour:
   links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/zion-babila-designer-iot-touchdesigner
+  locked: 1
   projects: []
   variants:
   - profile: design

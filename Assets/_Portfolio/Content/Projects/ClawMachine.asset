@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a231eea62523459793eb6f5551be206c, type: 3}
+  m_Name: ClawMachine
+  m_EditorClassIdentifier: Assembly-CSharp::Portfolio.ProjectData
+  title: Claw Machine
+  tagline: A 3D claw machine game that runs in the browser, played with a wireless controller I built for it.
+  year: 
+  category: "Game \xB7 Unity \xB7 WebGL"
+  cover: {fileID: 21300000, guid: f3f234838bd05a148a9c9536c86b4e64, type: 3}
+  coverFocus: {x: 0.5, y: 0.5}
+  accent: {r: 0.9254902, g: 0.28235295, b: 0.54901963, a: 1}
+  gallery:
+  - image: {fileID: 21300000, guid: 7655b674cf1d6204784b43fa312543a4, type: 3}
+    caption: Lining up a grab
+  - image: {fileID: 21300000, guid: 19ed067ac121d904ba7f08955b2d3355, type: 3}
+    caption: 'Top view: hold B to aim'
+  - image: {fileID: 21300000, guid: a7a4603392997fb4a942df24e82661e8, type: 3}
+    caption: Four claw types
+  - image: {fileID: 21300000, guid: 6a3ebf0c028986f4a86b0e8d5e151c08, type: 3}
+    caption: The prizes
+  explodedView: {fileID: 21300000, guid: 660b362f7004cb145b687a1cd7799daa, type: 3}
+  explodedCaption: 'The cabinet: a swinging claw, rag-doll prizes and the prize chute'
+  challenge: 'Make a claw machine that feels like the real thing: a claw that swings and slips, soft prizes that tumble and pile, and a controller you hold in your hand.'
+  solution: The claw hangs on a rope joint under a moving carriage, so it swings. The plush prizes are rag dolls (rigid bodies and character joints) with tuned friction, so they pile up, slip and sometimes drop at the last second. Four claw types, a top view, a start screen, win and lose popups with dancing dolls, and rumble on the controller.
+  process: 'The scenes and the cabinet are built from code, and an editor test runs the physics in batch mode and saves pictures, so a change to the claw or the prizes can be checked without playing.
+
+
+    The same WebGL build runs in the browser and as a kiosk on a Raspberry Pi with a 7-inch touch screen. A lite mode turns off post effects and shadows so it stays smooth there.'
+  role: 
+  duration: 
+  context: Personal project
+  tools: Unity 6 (C#, Input System, UI Toolkit), Blender, WebGL, Raspberry Pi
+  facts:
+  - label: Controls
+    value: My Bluetooth controller, any gamepad, keyboard or touch
+  - label: Claws
+    value: Classic, Pincer, Four Prong, Long Reach
+  - label: Runs on
+    value: Browser and a Raspberry Pi arcade
+  links:
+  - label: Play in the browser
+    url: https://zionbabila.github.io/claw-machine-web/

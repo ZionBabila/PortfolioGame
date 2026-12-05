@@ -21,5 +21,6 @@ MonoBehaviour:
     note: 
     label: Download CV
     url: cv/b6c4b8d5/ZionBabila_CV.pdf
-  prompt: Got a code from me? Type it here to download my CV.
-  wrongCode: That code doesn't open anything. Ask me for one.
+  prompt: Contact Zion to get permission, then type your code here.
+  wrongCode: That code doesn't open anything. Contact Zion to get permission.
+  lockedNote: This part is locked. Contact Zion to get permission.

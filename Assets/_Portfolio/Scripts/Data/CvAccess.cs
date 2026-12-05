@@ -31,8 +31,16 @@ namespace Portfolio
 
         public List<CvCode> codes = new();
 
-        [TextArea(2, 3)] public string prompt = "Got a code from me? Type it here to download my CV.";
-        public string wrongCode = "That code doesn't open anything. Ask me for one.";
+        [TextArea(2, 3)] public string prompt = "Contact Zion to get permission, then type your code here.";
+        public string wrongCode = "That code doesn't open anything. Contact Zion to get permission.";
+        [TextArea(2, 3), Tooltip("Shown instead of a locked station's text.")]
+        public string lockedNote = "This part is locked. Contact Zion to get permission.";
+
+        /// <summary>Where a working code is remembered, so a visitor unlocks once per browser.</summary>
+        public const string RememberKey = "Portfolio.CvCode";
+
+        /// <summary>True once this browser has typed a valid code.</summary>
+        public static bool Unlocked => Default && Default.Find(PlayerPrefs.GetString(RememberKey, "")) != null;
 
         static CvAccess cached;
         public static CvAccess Default

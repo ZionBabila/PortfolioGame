@@ -135,12 +135,13 @@ namespace Portfolio
             SetText(title, data.title);
             SetText(subtitle, data.SubtitleNow);
             if (subtitle) subtitle.gameObject.SetActive(!string.IsNullOrEmpty(data.SubtitleNow));
-            SetText(body, data.BodyNow);
+            bool locked = data.locked && !CvAccess.Unlocked;
+            SetText(body, locked && CvAccess.Default ? CvAccess.Default.lockedNote : data.BodyNow);
             if (accentBar) accentBar.color = data.accent;
             if (kindLabel) kindLabel.color = data.accent;
 
             picture.sprite = data.image;
-            picture.gameObject.SetActive(data.image);
+            picture.gameObject.SetActive(data.image && !locked);
             if (data.image) picture.preserveAspect = true;
 
             foreach (var b in spawned) Destroy(b.gameObject);
@@ -148,7 +149,13 @@ namespace Portfolio
             foreach (var c in projectCards) Destroy(c);
             projectCards.Clear();
             var font = title ? title.font : null;
-            if (Skinned)
+            if (locked)
+            {
+                // Only the code box; a good code reopens the station with everything in it.
+                var gate = CvCodeEntry.Build(linksRoot, Skinned ? skin : null, font, linkTemplate, 0, () => Show(data));
+                if (gate) projectCards.Add(gate);
+            }
+            else if (Skinned)
                 BuildSkinnedLinks(data, font);
             else
             {

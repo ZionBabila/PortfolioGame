@@ -15,10 +15,7 @@ MonoBehaviour:
   title: Playable Games
   kind: 2
   subtitle: Play in the browser
-  body: 'WebGL builds of games I made. Each link opens the game in a new tab.
-
-
-    Put builds in WebGames/<name>/ and link them as games/<name>/'
+  body: WebGL builds of games I made. Each link opens the game in a new tab.
   image: {fileID: 0}
   accent: {r: 0.45, g: 0.78, b: 0.45, a: 1}
   links:
@@ -32,3 +29,7 @@ MonoBehaviour:
     url: https://zionbabila.itch.io/chatbakerhiddenobject
   - label: "Kaa\u2019s Journey Back"
     url: https://zionbabila.itch.io/kaas-journey-back
+  projects:
+  - {fileID: 11400000, guid: 8081a83924e5c0449bbb9b90074b5642, type: 2}
+  locked: 0
+  variants: []

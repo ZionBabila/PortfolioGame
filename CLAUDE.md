@@ -49,8 +49,12 @@ WebGL build on GitHub Pages: https://zionbabila.github.io/PortfolioGame/ . The o
 - Batch Unity (Editor closed; check `Temp/UnityLockfile` first): `Unity.exe -batchmode -nographics -projectPath <path>
   -executeMethod Portfolio.EditorTools.<Class>.<Method> -quit -logFile <file>`. Editor namespace is `Portfolio.EditorTools`
   (e.g. `WorkshopLayoutTools.BatchSync`, `WebBuild.BuildCli`, `DesignProjectsImport.Run`).
-- Project boards (paper, typed title tag, photos left, annotated drawing right, 1600x900) are made with Python/PIL
-  scripts that are not in this repo yet.
+- Project boards (paper, typed title tag, photos left, annotated drawing right, 1600x900): `Tools/boards/board_style.py`
+  (shared helpers: paper, title_tag, photo, place, leader, save_slot) + one script per project (`claw_projects.py`).
+- **Locked stations**: `StationData.locked` hides a station's text, picture, cards and links behind the same code box as
+  the CV (`CvAccess.lockedNote` is shown instead); one valid code (remembered in PlayerPrefs) unlocks every locked
+  station and the CV. Career Path is locked.
+- Seeds in `DesignProjectsImport` carry `station` (which Stations/*.asset lists them; default 03_Projects) and `links`.
 
 ## Two machines (desktop + Lenovo laptop)
 - Pull before you start, commit + push before switching. `Workshop.unity` and `Workshop.blend` can't be merged: never

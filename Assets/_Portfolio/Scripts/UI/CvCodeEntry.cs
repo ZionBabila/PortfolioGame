@@ -13,16 +13,18 @@ namespace Portfolio
     /// </summary>
     public class CvCodeEntry : MonoBehaviour
     {
-        const string RememberKey = "Portfolio.CvCode";
+        const string RememberKey = CvAccess.RememberKey;
 
         CvAccess access;
+        System.Action onUnlock; // set for a locked station: a good code reopens it instead of offering the CV
         UISkin skin;
         TMP_InputField input;
         TMP_Text message;
         LinkButton download;
         string downloadUrl;
 
-        public static GameObject Build(RectTransform parent, UISkin skin, TMP_FontAsset font, LinkButton linkTemplate, int stampIndex)
+        public static GameObject Build(RectTransform parent, UISkin skin, TMP_FontAsset font, LinkButton linkTemplate, int stampIndex,
+            System.Action onUnlock = null)
         {
             var access = CvAccess.Default;
             if (!parent || !access || !linkTemplate) return null;
@@ -33,6 +35,7 @@ namespace Portfolio
             var entry = root.gameObject.AddComponent<CvCodeEntry>();
             entry.access = access;
             entry.skin = skin;
+            entry.onUnlock = onUnlock;
             entry.Make(root, font, linkTemplate, stampIndex);
             return root.gameObject;
         }
@@ -44,7 +47,8 @@ namespace Portfolio
             var typeFont = skin && skin.typewriter ? skin.typewriter : font;
 
             var prompt = Text("Prompt", root, 24, FontStyles.Italic, soft, typeFont);
-            prompt.text = access.prompt;
+            // A locked station already shows the "contact Zion" note as its body; don't say it twice.
+            prompt.text = onUnlock != null ? "Got a code from Zion? Type it here." : access.prompt;
 
             // Code box + Unlock stamp on one row.
             var row = UIObj("Row", root);
@@ -78,7 +82,7 @@ namespace Portfolio
 
             // A visitor who already unlocked keeps their CV on the next visit.
             var remembered = PlayerPrefs.GetString(RememberKey, "");
-            if (access.Find(remembered) != null) input.SetTextWithoutNotify(remembered);
+            if (onUnlock == null && access.Find(remembered) != null) input.SetTextWithoutNotify(remembered);
             Check(false);
         }
 
@@ -88,6 +92,13 @@ namespace Portfolio
         void Check(bool submitted)
         {
             var found = access.Find(input.text);
+            if (found != null && onUnlock != null)
+            {
+                PlayerPrefs.SetString(RememberKey, input.text);
+                PlayerPrefs.Save();
+                onUnlock();
+                return;
+            }
             if (found != null)
             {
                 if (found.url != downloadUrl)
