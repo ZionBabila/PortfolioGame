@@ -21,6 +21,11 @@ try {
         if ($LASTEXITCODE -eq 0) { git worktree add $site gh-pages }
         else { git worktree add --orphan -b gh-pages $site }
     }
+    else {
+        # The other computer may have deployed since: start from the live gh-pages, not a stale local copy.
+        git -C $site fetch origin gh-pages
+        git -C $site reset --hard origin/gh-pages
+    }
 
     Get-ChildItem $site -Force | Where-Object Name -ne '.git' | Remove-Item -Recurse -Force
     Copy-Item (Join-Path $build '*') $site -Recurse
