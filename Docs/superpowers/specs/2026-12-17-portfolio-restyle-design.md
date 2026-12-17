@@ -1,6 +1,6 @@
 # Portfolio restyle: Zion's own look
 
-Status: draft for approval. Nothing below is built yet; the live site still has the old paper-and-orange look.
+Status: approved by Zion on 2026-12-17 (decisions below settled). Nothing below is built yet; the live site still has the old paper-and-orange look.
 
 ## Intent and the why
 The current UI (typewriter font, cream paper cards, orange accent, hand-drawn squiggle, rubber-stamp buttons, "admit one" tickets, bouncy pop/shake motion) reads as a generic template and, in Zion's words, as clearly made by an AI. He wants a look that is recognisably his, drawn from his own work: the Babilanur identity (black ink, one yellow drop), his Chet Baker game font, and the materials he likes (grainy black, grainy pearl white).
@@ -27,10 +27,10 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 | Text colors | Ink-cream `#EFE9DC` for titles and body |
 | Second color | Babilanur yellow `#F8D23B`: buttons, active/selected states, key highlights |
 | Lines and frames | Brass `#C4A165`: thin straight dividers that fade out at both ends; no squiggles or hand-drawn marks |
-| Title and sub headline | Amatic SC (the Chet Baker font). Title cream and large; sub headline smaller |
+| Title and sub headline | Amatic SC (the Chet Baker font). Title cream and large; **sub headline smaller, in yellow with a gradient** (yellow `#F8D23B` fading, not a flat fill) |
 | Body text | Work Sans (already in the project), cream on the dark surface |
 | Motion | Fades only (panels, images, messages). Remove pop-in bounce, the wrong-code shake and stamp-press feel. A wrong code fades in a short message |
-| Logo | The Babilanur logo (cream, with its yellow drop kept) on the intro screen and About |
+| Logo | The Babilanur logo (cream, with its yellow drop kept) **only on the intro screen**, not on panels and not in About |
 | Workshop room | Same model and lighting, plus a fine grain pass |
 
 ## Fortune machine
@@ -50,11 +50,14 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 - Never regenerate `Workshop.unity`; no change to the Moon Active test material; no Coco Code course projects; the CV must not reveal there are two versions.
 - Publishing or pushing needs Zion's OK each time.
 
-## Open items for Zion
-1. Logo on every panel (A) or only on the intro and About (B). Recommendation: B.
-2. Sub headline color: brass (recommended, keeps yellow for "pressable") or yellow.
-3. Fortune machine: the draft render has a wrong reel look and a flat sun band; the final model still needs one more pass and his OK.
-4. Titles in the Babilanur lettering: not available (the logo has only some letters). If he draws the five station titles later, they replace the Amatic titles without layout changes.
+## Decisions settled with Zion
+1. Logo: only on the intro screen.
+2. Sub headline: yellow, as a gradient. Because it is now yellow, yellow no longer means "pressable" alone: buttons stay solid yellow, active chips keep a yellow outline, and the sub headline's gradient fades out so it never looks like a control.
+3. Fortune machine: as close as possible to the reference picture Zion uploaded (arch with bulbs, sign band, framed reel window, three buttons on a ledge, sloped lower panel with stars, coin tray, side lever), in grainy black, grainy pearl and yellow.
+
+## Still open
+- Titles in the Babilanur lettering are not available (the logo has only some of the letters). If Zion draws the five station titles later, they replace the Amatic titles without layout changes.
+- The fortune machine draft still needs a pass (readable reels, flat sun band, stronger grain) and Zion's OK before it is built into the site.
 
 ## Left to the builder
 - Tooling to generate the new skin sprites (dark grain panel with 9-slice border, brass fading line, yellow button states, chips) and import them into `UISkin`.
