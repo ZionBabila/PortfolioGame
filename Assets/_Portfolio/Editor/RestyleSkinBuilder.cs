@@ -15,6 +15,16 @@ namespace Portfolio.EditorTools
     public static class RestyleSkinBuilder
     {
         const string Dir = "Assets/_Portfolio/Art/UI/Restyle";
+        const string InkDir = Dir + "/Ink";
+        const string PsdPath = "Assets/_Portfolio/Art/UI/UI_Workshop.psd";
+        static readonly string[] InkNames =
+        {
+            "Art_Project_Stroke", "Art_ChatBaker_Stroke", "Art_KaasJourney_Stroke", "Art_Maskadu_Stroke", "Art_ShellBound_Stroke",
+            "Art_WhereIsMyMind_Stroke", "Icon_About_Normal", "Icon_Career_Normal", "Icon_Contact_Normal", "Icon_Games_Normal",
+            "Icon_Projects_Normal", "Icon_About_Active", "Icon_Career_Active", "Icon_Contact_Active", "Icon_Games_Active",
+            "Icon_Projects_Active", "Btn_Prev_Normal", "Btn_Prev_Hover", "Btn_Next_Normal", "Btn_Next_Hover",
+            "Player_Play_Normal", "Player_Play_Hover",
+        };
         const string SkinPath = "Assets/_Portfolio/Resources/UISkin.asset";
         static readonly Color Yellow = new Color32(0xF8, 0xD2, 0x3B, 255);
         static readonly Color Brass = new Color32(0xC4, 0xA1, 0x65, 255);
@@ -33,14 +43,15 @@ namespace Portfolio.EditorTools
                 ["BG_Card"] = Panel(512, skin.card, skin.paperEdge, 0.07f, 2),
                 ["Art_Area"] = Panel(128, new Color32(0x09, 0x05, 0x03, 255), new Color32(0x09, 0x05, 0x03, 255), 0.05f, 3),
                 ["Underline_Stroke"] = FadingLine(512, 4, Brass),
-                ["Stamp_Normal"] = BlackButton(64, skin.paper, skin.paperEdge, 0),
-                ["Stamp_Inked"] = BlackButton(64, skin.paper, skin.paperEdge, 3),
+                ["Stamp_Normal"] = BlackButton(256, 96, skin.paper, skin.paperEdge, 0),
+                ["Stamp_Inked"] = BlackButton(256, 96, skin.paper, skin.paperEdge, 3),
                 ["Ticket_Play_Normal"] = Pill(128, 48, skin.paper, skin.paperEdge, 1.2f),
                 ["Ticket_Play_Pressed"] = Pill(128, 48, skin.paper, Yellow, 2.5f),
                 ["Btn_Close_Normal"] = CloseX(64, Cream),
                 ["Btn_Close_Hover"] = CloseX(64, Yellow),
                 ["Ticket_Shadow"] = SoftShadow(128),
                 ["Logo_Stroke"] = Clear(4),
+                ["Signature_Stroke"] = Clear(4),   // the hand-drawn signature is gone
                 ["Perforation"] = Clear(4),
             };
 
@@ -54,7 +65,7 @@ namespace Portfolio.EditorTools
                 var imp = (TextureImporter)AssetImporter.GetAtPath(path);
                 imp.textureType = TextureImporterType.Sprite;
                 imp.spriteImportMode = SpriteImportMode.Single;
-                imp.spritePixelsPerUnit = 100;
+                imp.spritePixelsPerUnit = 200;   // the paper PSD sprites were 200 px per unit; same scale keeps every layout
                 imp.alphaIsTransparency = true;
                 imp.mipmapEnabled = false;
                 imp.textureCompression = TextureImporterCompression.Uncompressed;
@@ -79,7 +90,19 @@ namespace Portfolio.EditorTools
             }
             else Debug.LogWarning("[Portfolio] Restyle skin: " + logoPath + " is missing (run Tools/restyle/make_logo.py).");
 
-            var kept = skin.sprites.Where(s => s && !made.ContainsKey(s.name) && s.name != UISkin.LogoSprite).ToList();
+            var inkSprites = new List<Sprite>();
+            if (Directory.Exists(InkDir))
+                foreach (var file in Directory.GetFiles(InkDir, "*.png"))
+                {
+                    var ip = file.Replace('\\', '/');
+                    var ii = (TextureImporter)AssetImporter.GetAtPath(ip);
+                    if (ii) { ii.textureType = TextureImporterType.Sprite; ii.spriteImportMode = SpriteImportMode.Single; ii.spritePixelsPerUnit = 200; ii.alphaIsTransparency = true; ii.mipmapEnabled = false; ii.textureCompression = TextureImporterCompression.Uncompressed; ii.SaveAndReimport(); }
+                    var sp = AssetDatabase.LoadAssetAtPath<Sprite>(ip);
+                    if (sp) inkSprites.Add(sp);
+                }
+            var inkNames = new HashSet<string>(inkSprites.Select(x => x.name));
+            var kept = skin.sprites.Where(s => s && !made.ContainsKey(s.name) && s.name != UISkin.LogoSprite && !inkNames.Contains(s.name)).ToList();
+            kept.AddRange(inkSprites);
             if (logo) kept.Add(logo);
             kept.AddRange(sprites);
             skin.SetSprites(kept);
@@ -89,6 +112,43 @@ namespace Portfolio.EditorTools
             var missing = UISkin.RequiredSprites.Where(n => !skin.Get(n)).ToList();
             foreach (var n in missing) Debug.LogWarning("[Portfolio] Restyle skin: missing sprite " + n);
             Debug.Log($"[Portfolio] Restyle skin: {UISkin.RequiredSprites.Length - missing.Count}/{UISkin.RequiredSprites.Length} sprites");
+        }
+
+        /// <summary>
+        /// Makes cream/yellow copies of the sprites the paper skin drew in dark ink and orange (ticket pictograms, nav icons,
+        /// viewer buttons) into Art/UI/Restyle/Ink, then rebuilds the skin so it uses them. Reads the PSD sprites through a
+        /// render texture, so it needs a graphics device: run it WITHOUT -nographics. Safe to run again.
+        /// </summary>
+        [MenuItem("Portfolio/UI/Build Restyle Ink Sprites (needs GPU)")]
+        public static void BuildInkSprites()
+        {
+            Directory.CreateDirectory(InkDir);
+            // The originals come straight from the PSD (the skin may already point at recolored copies).
+            var psd = AssetDatabase.LoadAllAssetsAtPath(PsdPath).OfType<Sprite>().GroupBy(x => x.name).ToDictionary(g => g.Key, g => g.First());
+            foreach (var name in InkNames)
+            {
+                if (!psd.TryGetValue(name, out var s)) { Debug.LogWarning("[Portfolio] Ink sprite not in the PSD: " + name); continue; }
+                var path = $"{InkDir}/{name}.png";
+                var r = s.rect; var rt = RenderTexture.GetTemporary(s.texture.width, s.texture.height, 0);
+                Graphics.Blit(s.texture, rt);
+                var prev = RenderTexture.active; RenderTexture.active = rt;
+                var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false);
+                tex.ReadPixels(new Rect(r.x, r.y, r.width, r.height), 0, 0);
+                RenderTexture.active = prev; RenderTexture.ReleaseTemporary(rt);
+                var px = tex.GetPixels();
+                for (int i = 0; i < px.Length; i++)
+                {
+                    var p = px[i]; if (p.a <= 0f) continue;
+                    Color.RGBToHSV(p, out var h, out var sat, out var v);
+                    if (h > 0.02f && h < 0.11f && sat > 0.45f && v > 0.45f) { var y = Color.HSVToRGB(0.131f, Mathf.Min(1f, sat * 0.85f), Mathf.Min(1f, v * 1.02f)); px[i] = new Color(y.r, y.g, y.b, p.a); }
+                    else if (v < 0.4f) px[i] = new Color(Cream.r, Cream.g, Cream.b, p.a);
+                }
+                tex.SetPixels(px); tex.Apply();
+                File.WriteAllBytes(path, tex.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(tex);
+            }
+            AssetDatabase.Refresh();
+            Build();
         }
 
         /// <summary>
@@ -112,7 +172,7 @@ namespace Portfolio.EditorTools
                 Graphics.Blit(s.texture, rt);
                 var prev = RenderTexture.active; RenderTexture.active = rt;
                 var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false);
-                tex.ReadPixels(new Rect(r.x, s.texture.height - r.y - r.height, r.width, r.height), 0, 0); tex.Apply();
+                tex.ReadPixels(new Rect(r.x, r.y, r.width, r.height), 0, 0); tex.Apply();
                 RenderTexture.active = prev; RenderTexture.ReleaseTemporary(rt);
                 int orange = 0, solid = 0;
                 foreach (var p in tex.GetPixels())
@@ -160,16 +220,17 @@ namespace Portfolio.EditorTools
         /// A button is a black grainy body with text on it. Hover/press (<paramref name="yellowLine"/> px) adds a yellow line
         /// along the bottom edge; the normal button has none.
         /// </summary>
-        static Texture2D BlackButton(int size, Color body, Color edge, int yellowLine)
+        static Texture2D BlackButton(int w, int h, Color body, Color edge, int yellowLine)
         {
-            var t = New(size, size); var px = new Color[size * size]; var rng = new System.Random(77);
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
+            // Wide on purpose: the 9-slice centre is stretched, and a narrow sprite would smear its grain into streaks.
+            var t = New(w, h); var px = new Color[w * h]; var rng = new System.Random(77);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
                 {
                     float n = ((float)rng.NextDouble() - 0.5f) * 0.07f;
-                    bool onEdge = x == 0 || y == 0 || x == size - 1 || y == size - 1;
+                    bool onEdge = x == 0 || y == 0 || x == w - 1 || y == h - 1;
                     var c = y < yellowLine ? Yellow : onEdge ? edge : body;
-                    px[y * size + x] = y < yellowLine ? c : new Color(Mathf.Clamp01(c.r + n), Mathf.Clamp01(c.g + n), Mathf.Clamp01(c.b + n), 1f);
+                    px[y * w + x] = y < yellowLine ? c : new Color(Mathf.Clamp01(c.r + n), Mathf.Clamp01(c.g + n), Mathf.Clamp01(c.b + n), 1f);
                 }
             t.SetPixels(px); t.Apply(); return t;
         }

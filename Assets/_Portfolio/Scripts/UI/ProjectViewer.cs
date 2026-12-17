@@ -65,7 +65,7 @@ namespace Portfolio
         public void Show(ProjectData project)
         {
             if (!project) return;
-            accent = project.accent;
+            accent = Skin ? Skin.brass : project.accent; // project accents were picked for light paper
             accentBar.color = accent;
             slideLabel.color = accent;
 

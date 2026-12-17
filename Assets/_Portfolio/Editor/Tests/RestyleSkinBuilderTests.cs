@@ -44,11 +44,12 @@ namespace Portfolio.EditorTools.Tests
         {
             // Buttons are a black body with text on it. Hover/press shows a yellow line along the bottom.
             var nt = Load("Stamp_Normal"); var it = Load("Stamp_Inked");
-            Assert.Less(nt.GetPixel(32, 32).grayscale, 0.15f, "normal body is black");
-            Assert.Less(nt.GetPixel(0, 32).r, 0.3f, "no yellow outline on the normal button");
-            Assert.Less(nt.GetPixel(32, 1).r, 0.3f, "no yellow line on the normal button");
-            Assert.Less(it.GetPixel(32, 32).grayscale, 0.15f, "inked body stays black");
-            var line = it.GetPixel(32, 1);
+            int cx = nt.width / 2, cy = nt.height / 2;
+            Assert.Less(nt.GetPixel(cx, cy).grayscale, 0.15f, "normal body is black");
+            Assert.Less(nt.GetPixel(0, cy).r, 0.3f, "no yellow outline on the normal button");
+            Assert.Less(nt.GetPixel(cx, 1).r, 0.3f, "no yellow line on the normal button");
+            Assert.Less(it.GetPixel(cx, cy).grayscale, 0.15f, "inked body stays black");
+            var line = it.GetPixel(cx, 1);
             Assert.AreEqual(0xF8 / 255f, line.r, 0.03f);
             Assert.AreEqual(0xD2 / 255f, line.g, 0.03f);
         }

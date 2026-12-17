@@ -104,8 +104,8 @@ namespace Portfolio.Slot
                 youTag.fontSize = 3f; youTag.alignment = TextAlignmentOptions.Center; youTag.fontStyle = FontStyles.Bold;
                 youTag.rectTransform.sizeDelta = new Vector2(6, 1);
                 if (typeFont) youTag.font = typeFont;
-                youTag.color = skin ? skin.paper : Color.white;
-                youTag.outlineWidth = 0.2f; youTag.outlineColor = new Color32(43, 38, 34, 255);
+                youTag.color = skin ? skin.ink : Color.white;
+                youTag.outlineWidth = 0.2f; youTag.outlineColor = (Color32)Color.black;
                 youTag.gameObject.AddComponent<FaceCamera>();
             }
             youTag.text = Visitor.Chosen && role != VisitorRole.Neutral ? $"You · {Visitor.Title(role)}" : "You";
