@@ -105,12 +105,12 @@ namespace Portfolio
             Stretch(t.art.rectTransform, 30, 30, 12, 14);
             t.artDraw = StrokeDraw.On(t.art, 1.1f);
 
-            var titleText = Text("Title", t.body, font, title, 17, FontStyles.Bold, skin.ink);
+            var titleText = Text("Title", t.body, skin.title ? skin.title : font, title, 22, FontStyles.Normal, skin.ink);
             Stretch(titleText.rectTransform, 12, 10, 88, 58);
             titleText.alignment = TextAlignmentOptions.BottomLeft;
             titleText.enableAutoSizing = true; // long names ("ChatBaker Hidden Objects") shrink instead of cutting off
-            titleText.fontSizeMin = 10;
-            titleText.fontSizeMax = 17;
+            titleText.fontSizeMin = 12;
+            titleText.fontSizeMax = 24;
             titleText.overflowMode = TextOverflowModes.Ellipsis;
             var metaText = Text("Meta", t.body, skin.body ? skin.body : font, meta, 10, FontStyles.Normal, skin.inkSoft);
             Stretch(metaText.rectTransform, 12, 10, 114, 42);

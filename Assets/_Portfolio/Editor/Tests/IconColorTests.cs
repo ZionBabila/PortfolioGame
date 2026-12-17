@@ -12,6 +12,9 @@ namespace Portfolio.EditorTools.Tests
         static readonly string[] Icons =
             { "Slot_Energy", "Slot_Lever", "Icon_Camera", "Icon_Chip", "Icon_Controller", "Icon_Frame", "Icon_Lamp", "Icon_Wrench" };
 
+        // The old machine body and window are big art, not icons: only their orange has to go (their dark parts are the cabinet).
+        static readonly string[] MachineArt = { "Slot_Body", "Slot_Window" };
+
         static Color[] Solid(string name)
         {
             var t = new Texture2D(2, 2, TextureFormat.RGBA32, false);
@@ -24,7 +27,7 @@ namespace Portfolio.EditorTools.Tests
         [Test]
         public void NoIcon_HasOrangePixels()
         {
-            foreach (var n in Icons)
+            foreach (var n in Icons.Concat(MachineArt))
             {
                 var px = Solid(n);
                 int orange = px.Count(p => { Color.RGBToHSV(p, out var h, out var s, out var v); return h > 0.02f && h < 0.11f && s > 0.55f && v > 0.5f; });

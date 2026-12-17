@@ -84,7 +84,8 @@ namespace Portfolio
 
             var meta = Join("  ·  ", project.category, project.year);
             if (meta.Length > 0) AddText(meta.ToUpperInvariant(), 24, FontStyles.Bold, accent);
-            AddText(project.title, 56, FontStyles.Bold, Ink);
+            var heading = AddText(project.title, 78, FontStyles.Normal, Ink);
+            if (Skin && Skin.title) heading.font = Skin.title; // the heading is the one Amatic SC line on the page
             if (!string.IsNullOrEmpty(project.tagline)) AddText(project.tagline, 30, FontStyles.Normal, Muted);
 
             var facts = new List<string>();

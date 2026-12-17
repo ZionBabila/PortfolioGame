@@ -150,7 +150,8 @@ namespace Portfolio
             spawned.Clear();
             foreach (var c in projectCards) Destroy(c);
             projectCards.Clear();
-            var font = title ? title.font : null;
+            // Viewers get the body font (Work Sans); titles are set to Amatic SC where they are made.
+            var font = Skinned && skin.body ? skin.body : (title ? title.font : null);
             if (locked)
             {
                 // Only the code box; a good code reopens the station with everything in it.

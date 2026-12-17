@@ -134,6 +134,15 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
+        public void BodyTextIsWorkSans_AndOnlyTitlesAreAmatic()
+        {
+            // Long paragraphs in Amatic SC are hard to read: the font handed to the viewers is the body font.
+            StringAssert.Contains("Skinned && skin.body ? skin.body", File.ReadAllText(Scripts + "/UI/StationPanel.cs"));
+            StringAssert.Contains("Skin.title", File.ReadAllText(Scripts + "/UI/ProjectViewer.cs"));      // project page heading
+            StringAssert.Contains("skin.title ? skin.title : font", File.ReadAllText(Scripts + "/UI/TicketCard.cs")); // ticket titles
+        }
+
+        [Test]
         public void NoFullScreenGrainLayer()
         {
             Assert.IsFalse(File.Exists(Scripts + "/UI/GrainOverlay.cs"), "grain belongs on the black surfaces, not over the screen");
