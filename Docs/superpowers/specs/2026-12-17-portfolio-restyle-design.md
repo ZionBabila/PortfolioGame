@@ -9,7 +9,7 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 - Every panel, label, button, menu and the code box share one new look.
 - The look comes from Zion's own material: Babilanur colors and logo, Amatic SC from his Chet Baker game.
 - The fortune machine becomes a real-feeling 3D object in his palette, in the shape of the classic slot machine he showed (arched top with bulbs, sign band, framed reel window, three buttons on a ledge, sloped lower panel with stars, coin tray, side lever).
-- The 3D workshop room keeps its models and lighting; it only gets a fine film grain so it sits in the same world as the UI.
+- The 3D workshop room is left exactly as it is; the grain lives only in the black UI surfaces.
 
 ## Non-goals
 - No change to the workshop's 3D models, layout, navigation or content structure.
@@ -23,7 +23,7 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 ## Decided look
 | Element | Decision |
 |---|---|
-| Surface | Darkest walnut/near-black with fine film-noise grain (a light noise layer), **no vertical wood stripes** |
+| Surface | Darkest walnut/near-black with fine film-noise grain **baked into the black surfaces only** (panels, cards, buttons), **no vertical wood stripes**. No grain layer over the whole screen or the 3D room (Zion, 2026-12-17) |
 | Text colors | Ink-cream `#EFE9DC` for titles and body |
 | Second color | Babilanur yellow `#F8D23B`: buttons, active/selected states, key highlights |
 | Lines and frames | Brass `#C4A165`: thin straight dividers that fade out at both ends; no squiggles or hand-drawn marks |
@@ -31,7 +31,9 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 | Body text | Work Sans (already in the project), cream on the dark surface |
 | Motion | Fades only (panels, images, messages). Remove pop-in bounce, the wrong-code shake and stamp-press feel. A wrong code fades in a short message |
 | Logo | The Babilanur logo (cream, with its yellow drop kept) **only on the intro screen**, not on panels and not in About |
-| Workshop room | Same model and lighting, plus a fine grain pass |
+| Workshop room | Unchanged: no grain over the room |
+| Buttons | **Every UI button is a black grainy body with text on it.** Hover/press shows a thin yellow line; no yellow slabs or outlines at rest |
+| Icons | No orange anywhere: the lightning bolt and the reel icons are recolored (dark paper ink to cream, orange to yellow) |
 
 ## Fortune machine
 - Real-time 3D in Unity: modelled and textured in Blender, shown inside the panel through a second camera and a render texture; reels rotate, the lever pulls, bulbs along the arch and the window glow warm yellow on three of a kind.
@@ -62,6 +64,6 @@ The current UI (typewriter font, cream paper cards, orange accent, hand-drawn sq
 ## Left to the builder
 - Tooling to generate the new skin sprites (dark grain panel with 9-slice border, brass fading line, yellow button states, chips) and import them into `UISkin`.
 - Importing Amatic SC as a TextMeshPro font asset and setting it as the title/label font.
-- A grain overlay for the room and the UI (one full-screen layer).
+- Grain baked into the surface sprites (large enough that stretching does not blur it).
 - Replacing Pop/Shake/stamp coroutines with one shared fade helper.
 - Checking contrast (cream on near-black, brass sub headline) on the real build.

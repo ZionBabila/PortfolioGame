@@ -106,6 +106,19 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
+        public void TicketCard_PressedPillKeepsALightLabel()
+        {
+            // The pill stays black when pressed, so its text must not turn dark.
+            StringAssert.DoesNotContain("0x1A, 0x13, 0x05", File.ReadAllText(Scripts + "/UI/TicketCard.cs"));
+        }
+
+        [Test]
+        public void NoFullScreenGrainLayer()
+        {
+            Assert.IsFalse(File.Exists(Scripts + "/UI/GrainOverlay.cs"), "grain belongs on the black surfaces, not over the screen");
+        }
+
+        [Test]
         public void StationPanel_KeepsTheKindLabelBrass()
         {
             StringAssert.Contains("!Skinned) kindLabel.color = data.accent", File.ReadAllText(Scripts + "/UI/StationPanel.cs"));

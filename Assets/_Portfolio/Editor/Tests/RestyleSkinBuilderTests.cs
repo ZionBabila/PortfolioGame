@@ -40,18 +40,28 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
-        public void Stamp_IsAYellowOutlinedGhost_AndInkedAddsAYellowFill()
+        public void Stamp_IsABlackButton_AndInkedAddsAYellowLine()
         {
-            // Labels on stamps are cream, so the stamp body must stay dark; the yellow is the outline.
+            // Buttons are a black body with text on it. Hover/press shows a yellow line along the bottom.
             var nt = Load("Stamp_Normal"); var it = Load("Stamp_Inked");
-            var edge = nt.GetPixel(0, 32);
-            Assert.AreEqual(0xF8 / 255f, edge.r, 0.02f);
-            Assert.AreEqual(0xD2 / 255f, edge.g, 0.02f);
-            Assert.AreEqual(1f, edge.a, 0.02f);
-            var n = nt.GetPixel(32, 32); var i = it.GetPixel(32, 32);
-            Assert.Less(n.grayscale, 0.15f, "normal body is dark");
-            Assert.Less(i.grayscale, 0.45f, "inked body stays dark enough for cream text");
-            Assert.Greater(i.r - n.r, 0.05f, "inked adds a yellow fill");
+            Assert.Less(nt.GetPixel(32, 32).grayscale, 0.15f, "normal body is black");
+            Assert.Less(nt.GetPixel(0, 32).r, 0.3f, "no yellow outline on the normal button");
+            Assert.Less(nt.GetPixel(32, 1).r, 0.3f, "no yellow line on the normal button");
+            Assert.Less(it.GetPixel(32, 32).grayscale, 0.15f, "inked body stays black");
+            var line = it.GetPixel(32, 1);
+            Assert.AreEqual(0xF8 / 255f, line.r, 0.03f);
+            Assert.AreEqual(0xD2 / 255f, line.g, 0.03f);
+        }
+
+        [Test]
+        public void PlayPill_IsBlack_AndPressedGetsAYellowRing()
+        {
+            var n = Load("Ticket_Play_Normal"); var p = Load("Ticket_Play_Pressed");
+            Assert.AreEqual(1f, n.GetPixel(n.width / 2, n.height / 2).a, 0.02f);
+            Assert.Less(n.GetPixel(n.width / 2, n.height / 2).grayscale, 0.15f);
+            Assert.Less(n.GetPixel(n.width / 2, n.height - 2).r, 0.3f, "no yellow ring when idle");
+            Assert.Greater(p.GetPixel(p.width / 2, p.height - 2).r, 0.8f, "yellow ring when pressed");
+            Assert.Less(p.GetPixel(p.width / 2, p.height / 2).grayscale, 0.15f);
         }
 
         [Test]
@@ -65,20 +75,25 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
-        public void Panel_IsDarkWalnutWithQuietGrain()
+        public void Panel_IsBlackWithVisibleFilmGrain()
         {
-            var t = Load("BG_Paper");
-            float min = 1, max = 0;
-            // The 1 px edge line is meant to be a little lighter; judge the body of the panel.
-            for (int y = 1; y < t.height - 1; y++)
-                for (int x = 1; x < t.width - 1; x++)
-                {
-                    float g = t.GetPixel(x, y).grayscale;
-                    min = Mathf.Min(min, g); max = Mathf.Max(max, g);
-                }
-            Assert.Less(max, 0.12f, "panel must stay near black");
-            Assert.Greater(max - min, 0.004f, "panel must carry some grain");
-            Assert.GreaterOrEqual(t.width, 128, "needs room for the 48 px 9-slice border");
+            // The grain lives in the black surfaces themselves (not in a layer over the screen).
+            foreach (var name in new[] { "BG_Paper", "BG_Card" })
+            {
+                var t = Load(name);
+                float min = 1, max = 0;
+                // The 1 px edge line is meant to be a little lighter; judge the body of the panel.
+                for (int y = 1; y < t.height - 1; y++)
+                    for (int x = 1; x < t.width - 1; x++)
+                    {
+                        float g = t.GetPixel(x, y).grayscale;
+                        min = Mathf.Min(min, g); max = Mathf.Max(max, g);
+                    }
+                Assert.Less(max, 0.2f, name + " must stay near black");
+                Assert.Greater(max - min, 0.03f, name + " must carry visible grain");
+                Assert.GreaterOrEqual(t.width, 512, name + ": big enough that stretching does not blur the grain");
+            }
+            Assert.GreaterOrEqual(Load("BG_Paper").width, 1024);
         }
     }
 }

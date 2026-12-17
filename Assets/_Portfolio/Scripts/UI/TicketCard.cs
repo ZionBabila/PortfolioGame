@@ -132,7 +132,7 @@ namespace Portfolio
             t.play.SetNativeSize();
             pr.anchoredPosition = new Vector2(-10, 5);
             // The pill sprite is an empty outline; the word is live text so it follows the fonts.
-            t.playLabel = Text("PlayLabel", pr, skin.body ? skin.body : font, "PLAY", 12, FontStyles.Bold, skin.accent);
+            t.playLabel = Text("PlayLabel", pr, skin.body ? skin.body : font, "PLAY", 12, FontStyles.Bold, skin.ink);
             Stretch(t.playLabel.rectTransform);
             t.playLabel.alignment = TextAlignmentOptions.Center; t.playLabel.characterSpacing = 6; t.playLabel.raycastTarget = false;
 
@@ -184,21 +184,21 @@ namespace Portfolio
         {
             over = false;
             if (artDraw.enabled) art.color = ink;
-            if (tearP < 0f) { play.sprite = playNormal; if (playLabel) playLabel.color = accent; }
+            if (tearP < 0f) { play.sprite = playNormal; if (playLabel) playLabel.color = ink; }
         }
 
         public void OnPointerDown(PointerEventData e)
         {
             if (tearP >= 0f) return;
             play.sprite = playPressed ? playPressed : playNormal;
-            if (playLabel) playLabel.color = new Color32(0x1A, 0x13, 0x05, 255); // dark text on the filled pill
+            if (playLabel) playLabel.color = accent; // the pressed pill gets a yellow ring and yellow text
             // WebGL popup blockers only allow opening a tab from inside the browser's own click handler.
             if (WebLinks.DeferToPointerUp && !string.IsNullOrEmpty(url)) WebLinks.ArmForPointerUp(url);
         }
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (tearP >= 0f || e.dragging) { play.sprite = playNormal; if (playLabel) playLabel.color = accent; return; }
+            if (tearP >= 0f || e.dragging) { play.sprite = playNormal; if (playLabel) playLabel.color = ink; return; }
             if (!WebLinks.DeferToPointerUp && !string.IsNullOrEmpty(url)) WebLinks.OpenNow(url);
             tearP = 0f;
             over = false;

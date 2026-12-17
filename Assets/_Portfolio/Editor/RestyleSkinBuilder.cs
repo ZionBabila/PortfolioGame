@@ -29,14 +29,14 @@ namespace Portfolio.EditorTools
 
             var made = new Dictionary<string, Texture2D>
             {
-                ["BG_Paper"] = Panel(256, skin.paper, skin.paperEdge, 0.03f, 1),
-                ["BG_Card"] = Panel(256, skin.card, skin.paperEdge, 0.03f, 2),
-                ["Art_Area"] = Panel(128, new Color32(0x09, 0x05, 0x03, 255), new Color32(0x09, 0x05, 0x03, 255), 0.02f, 3),
+                ["BG_Paper"] = Panel(1024, skin.paper, skin.paperEdge, 0.07f, 1),
+                ["BG_Card"] = Panel(512, skin.card, skin.paperEdge, 0.07f, 2),
+                ["Art_Area"] = Panel(128, new Color32(0x09, 0x05, 0x03, 255), new Color32(0x09, 0x05, 0x03, 255), 0.05f, 3),
                 ["Underline_Stroke"] = FadingLine(512, 4, Brass),
-                ["Stamp_Normal"] = GhostStamp(64, new Color(0.05f, 0.03f, 0.02f, 0.92f)),
-                ["Stamp_Inked"] = GhostStamp(64, Color.Lerp(new Color(0.05f, 0.03f, 0.02f, 1f), Yellow, 0.22f)),
-                ["Ticket_Play_Normal"] = Pill(128, 48, Yellow, false),
-                ["Ticket_Play_Pressed"] = Pill(128, 48, Yellow, true),
+                ["Stamp_Normal"] = BlackButton(64, skin.paper, skin.paperEdge, 0),
+                ["Stamp_Inked"] = BlackButton(64, skin.paper, skin.paperEdge, 3),
+                ["Ticket_Play_Normal"] = Pill(128, 48, skin.paper, skin.paperEdge, 1.2f),
+                ["Ticket_Play_Pressed"] = Pill(128, 48, skin.paper, Yellow, 2.5f),
                 ["Btn_Close_Normal"] = CloseX(64, Cream),
                 ["Btn_Close_Hover"] = CloseX(64, Yellow),
                 ["Ticket_Shadow"] = SoftShadow(128),
@@ -91,6 +91,43 @@ namespace Portfolio.EditorTools
             Debug.Log($"[Portfolio] Restyle skin: {UISkin.RequiredSprites.Length - missing.Count}/{UISkin.RequiredSprites.Length} sprites");
         }
 
+        /// <summary>
+        /// Debug helper: writes every sprite of the skin (and the slot art) to a folder as PNG, with the share of orange pixels in
+        /// the name, so baked-in orange icons can be found. Needs a graphics device (run without -nographics).
+        /// Usage: ... -executeMethod Portfolio.EditorTools.RestyleSkinBuilder.ExportSkinSprites -outDir &lt;folder&gt;
+        /// </summary>
+        public static void ExportSkinSprites()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, "-outDir");
+            var outDir = i >= 0 && i + 1 < args.Length ? args[i + 1] : "Temp/SkinSprites";
+            Directory.CreateDirectory(outDir);
+            var skin = AssetDatabase.LoadAssetAtPath<UISkin>(SkinPath);
+            var all = skin.sprites.Where(s => s).ToList();
+            foreach (var guid in AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/_Portfolio/Art/UI/Slot" }))
+                all.Add(AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GUIDToAssetPath(guid)));
+            foreach (var s in all.Where(s => s))
+            {
+                var r = s.rect; var rt = RenderTexture.GetTemporary(s.texture.width, s.texture.height, 0);
+                Graphics.Blit(s.texture, rt);
+                var prev = RenderTexture.active; RenderTexture.active = rt;
+                var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false);
+                tex.ReadPixels(new Rect(r.x, s.texture.height - r.y - r.height, r.width, r.height), 0, 0); tex.Apply();
+                RenderTexture.active = prev; RenderTexture.ReleaseTemporary(rt);
+                int orange = 0, solid = 0;
+                foreach (var p in tex.GetPixels())
+                {
+                    if (p.a < 0.5f) continue; solid++;
+                    Color.RGBToHSV(p, out var h, out var sat, out var v);
+                    if (h > 0.02f && h < 0.11f && sat > 0.55f && v > 0.5f) orange++;
+                }
+                var pct = solid > 0 ? 100 * orange / solid : 0;
+                File.WriteAllBytes(Path.Combine(outDir, $"{s.name}__orange{pct}.png"), tex.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(tex);
+            }
+            Debug.Log($"[Portfolio] Exported {all.Count} sprites to {outDir}");
+        }
+
         static Texture2D New(int w, int h) => new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
 
         static Texture2D Panel(int size, Color body, Color edge, float grain, int seed)
@@ -119,30 +156,39 @@ namespace Portfolio.EditorTools
             t.SetPixels(px); t.Apply(); return t;
         }
 
-        /// <summary>A stamp is a yellow outline around a dark body, so the cream label on it always reads.</summary>
-        static Texture2D GhostStamp(int size, Color body)
+        /// <summary>
+        /// A button is a black grainy body with text on it. Hover/press (<paramref name="yellowLine"/> px) adds a yellow line
+        /// along the bottom edge; the normal button has none.
+        /// </summary>
+        static Texture2D BlackButton(int size, Color body, Color edge, int yellowLine)
         {
-            var t = New(size, size); var px = new Color[size * size]; const int line = 2;
+            var t = New(size, size); var px = new Color[size * size]; var rng = new System.Random(77);
             for (int y = 0; y < size; y++)
                 for (int x = 0; x < size; x++)
                 {
-                    bool onLine = x < line || y < line || x >= size - line || y >= size - line;
-                    px[y * size + x] = onLine ? Yellow : body;
+                    float n = ((float)rng.NextDouble() - 0.5f) * 0.07f;
+                    bool onEdge = x == 0 || y == 0 || x == size - 1 || y == size - 1;
+                    var c = y < yellowLine ? Yellow : onEdge ? edge : body;
+                    px[y * size + x] = y < yellowLine ? c : new Color(Mathf.Clamp01(c.r + n), Mathf.Clamp01(c.g + n), Mathf.Clamp01(c.b + n), 1f);
                 }
             t.SetPixels(px); t.Apply(); return t;
         }
 
-        static Texture2D Pill(int w, int h, Color c, bool filled)
+        /// <summary>A black grainy pill with a thin ring (the ticket's PLAY button; its word is live text).</summary>
+        static Texture2D Pill(int w, int h, Color body, Color ring, float ringWidth)
         {
-            var t = New(w, h); var px = new Color[w * h]; float r = h / 2f;
+            var t = New(w, h); var px = new Color[w * h]; float r = h / 2f; var rng = new System.Random(88);
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     float cx = Mathf.Clamp(x + 0.5f, r, w - r), cy = h / 2f;
                     float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
-                    float inside = Mathf.Clamp01(r - d);                  // 1 inside, soft 1 px edge
-                    float ring = Mathf.Clamp01(r - d) * Mathf.Clamp01(d - (r - 2.5f) + 1f);
-                    px[y * w + x] = new Color(c.r, c.g, c.b, filled ? inside : ring);
+                    float inside = Mathf.Clamp01(r - d);                       // soft 1 px outer edge
+                    float onRing = Mathf.Clamp01(d - (r - ringWidth) + 0.5f);  // 0 in the body, 1 on the ring
+                    float n = ((float)rng.NextDouble() - 0.5f) * 0.07f;
+                    var bodyN = new Color(Mathf.Clamp01(body.r + n), Mathf.Clamp01(body.g + n), Mathf.Clamp01(body.b + n), 1f);
+                    var c = Color.Lerp(bodyN, ring, onRing);
+                    px[y * w + x] = new Color(c.r, c.g, c.b, inside);
                 }
             t.SetPixels(px); t.Apply(); return t;
         }
