@@ -15,7 +15,7 @@ namespace Portfolio
         Image frame;
         TMP_Text label;
         Sprite normal, inked;
-        Color accent, card;
+        Color accent, ink;
         float restTilt, tilt, scale = 1f;
         bool tiltSized;
         bool over, down;
@@ -63,8 +63,8 @@ namespace Portfolio
             s.normal = skin.Sliced("Stamp_Normal", 24);
             s.inked = skin.Sliced("Stamp_Inked", 24);
             s.accent = skin.accent;
-            s.card = skin.card;
-            s.restTilt = (index % 2 == 0 ? -1f : 1f) * (1.2f + (index * 0.37f) % 1f);
+            s.ink = skin.ink;
+            s.restTilt = 0f; // straight: the restyle has no crooked stamps
             s.tiltSized = false;
             s.tilt = s.restTilt;
             if (s.frame)
@@ -99,7 +99,6 @@ namespace Portfolio
         public void OnPointerDown(PointerEventData e) { down = true; Refresh(); }
         public void OnPointerUp(PointerEventData e)
         {
-            if (down) scale = 0.86f; // the thump: overshoot below the press, then spring back up
             down = false;
             Refresh();
         }
@@ -118,7 +117,7 @@ namespace Portfolio
         {
             bool lit = over || down;
             if (frame && normal) frame.sprite = lit && inked ? inked : normal;
-            if (label) label.color = lit ? card : accent;
+            if (label) label.color = lit ? accent : ink; // cream text, yellow while hovered or pressed
         }
 
         void Update()
@@ -142,12 +141,9 @@ namespace Portfolio
                 if (p == null || !Near(p.position.ReadValue())) { lingering = false; over = false; Refresh(); }
             }
 
-            bool lit = over || down;
-            float targetScale = down ? 0.92f : over ? 1.06f : 1f;
-            scale = UIEase.Damp(scale, targetScale, down ? 30f : 14f);
-            tilt = UIEase.Damp(tilt, lit ? 0f : restTilt, 12f);
-            transform.localScale = new Vector3(scale, scale, 1f);
-            transform.localRotation = Quaternion.Euler(0, 0, tilt);
+            // No grow, squash or tilt: hover and press only swap the sprite and the label color (see Refresh).
+            transform.localScale = Vector3.one;
+            transform.localRotation = Quaternion.identity;
         }
     }
 }

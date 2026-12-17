@@ -113,6 +113,27 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
+        public void StampButton_IsStraightStill_AndLabelsAreCreamUntilHovered()
+        {
+            var src = File.ReadAllText(Scripts + "/UI/StampButton.cs");
+            StringAssert.DoesNotContain("index % 2 == 0 ? -1f : 1f", src);   // no crooked resting angle
+            StringAssert.DoesNotContain("0.86f", src);                        // no press thump
+            StringAssert.DoesNotContain("1.06f", src);                        // no hover growth
+            StringAssert.DoesNotContain("0.92f", src);                        // no press squash
+            StringAssert.Contains("label.color = lit ? accent : ink", src);   // cream text, yellow when hovered
+        }
+
+        [Test]
+        public void RoleCards_KeepTheTitleFontOnTheirNames()
+        {
+            // StampButton restyles the first label it finds; the card name must get its title font back afterwards.
+            var src = File.ReadAllText(Scripts + "/Slot/VisitorSelect.cs");
+            int apply = src.IndexOf("StampButton.Apply(go, skin, index, paperBacking: true)");
+            Assert.Greater(apply, 0);
+            StringAssert.Contains("skin.Title(name)", src.Substring(apply));
+        }
+
+        [Test]
         public void NoFullScreenGrainLayer()
         {
             Assert.IsFalse(File.Exists(Scripts + "/UI/GrainOverlay.cs"), "grain belongs on the black surfaces, not over the screen");

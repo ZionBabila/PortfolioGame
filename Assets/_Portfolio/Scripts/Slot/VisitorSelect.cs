@@ -204,6 +204,7 @@ namespace Portfolio.Slot
             Stretch(blurb.rectTransform, 34, 24, 78, 14);
             blurb.text = Visitor.Blurb(role);
             if (skin) StampButton.Apply(go, skin, index, paperBacking: true); else go.GetComponent<Image>().color = new Color(0.97f, 0.96f, 0.92f);
+            if (skin) { skin.Title(name); name.fontSize = 46; } // StampButton restyled the first label it found; the card name keeps the title face
             name.transform.SetAsLastSibling(); blurb.transform.SetAsLastSibling();
             // a colour chip for the figure you'll be
             var chip = UIObj("Chip", rt); chip.anchorMin = chip.anchorMax = new Vector2(1, 1); chip.pivot = new Vector2(1, 1);
