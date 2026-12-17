@@ -20,6 +20,7 @@ namespace Portfolio
         UISkin skin;
         TMP_InputField input;
         TMP_Text message;
+        CanvasGroup messageGroup;
         LinkButton download;
         string downloadUrl;
 
@@ -72,6 +73,7 @@ namespace Portfolio
 
             message = Text("Message", root, 22, FontStyles.Normal, soft, typeFont);
             message.text = "";
+            messageGroup = message.gameObject.AddComponent<CanvasGroup>();
 
             download = Instantiate(linkTemplate, root);
             download.gameObject.SetActive(false);
@@ -110,9 +112,10 @@ namespace Portfolio
                 download.gameObject.SetActive(true);
                 message.text = "Unlocked. Here's my CV:";
                 message.color = skin ? skin.accent : message.color;
+                messageGroup.alpha = 1f;
                 PlayerPrefs.SetString(RememberKey, input.text);
                 PlayerPrefs.Save();
-                if (fresh) { StartCoroutine(Pop(download.transform)); StartCoroutine(Reveal()); }
+                if (fresh) { StartCoroutine(UIFade.In(GroupOf(download.gameObject))); StartCoroutine(Reveal()); }
                 return;
             }
 
@@ -122,10 +125,10 @@ namespace Portfolio
             if (submitted)
             {
                 message.text = string.IsNullOrWhiteSpace(input.text) ? "Type the code I sent you." : access.wrongCode;
-                StartCoroutine(Shake(input.transform));
+                StartCoroutine(UIFade.In(messageGroup)); // the message fades in; the box stays put
                 StartCoroutine(Reveal());
             }
-            else message.text = "";
+            else { message.text = ""; messageGroup.alpha = 1f; }
         }
 
         TMP_InputField MakeInput(Transform parent, TMP_FontAsset font, Color ink, Color soft)
@@ -188,18 +191,7 @@ namespace Portfolio
             scroll.verticalNormalizedPosition = 0f;
         }
 
-        IEnumerator Pop(Transform t)
-        {
-            for (float k = 0; k < 1f; k += Time.unscaledDeltaTime / 0.3f) { t.localScale = Vector3.one * Mathf.Lerp(0.85f, 1f, UIEase.OutBack(k)); yield return null; }
-            t.localScale = Vector3.one;
-        }
-
-        IEnumerator Shake(Transform t)
-        {
-            var start = t.localPosition;
-            for (float k = 0; k < 0.3f; k += Time.unscaledDeltaTime) { t.localPosition = start + Vector3.right * Mathf.Sin(k * 70f) * 8f * (1 - k / 0.3f); yield return null; }
-            t.localPosition = start;
-        }
+        static CanvasGroup GroupOf(GameObject go) => go.TryGetComponent<CanvasGroup>(out var g) ? g : go.AddComponent<CanvasGroup>();
 
         static TextMeshProUGUI Text(string n, Transform parent, float size, FontStyles style, Color color, TMP_FontAsset font)
         {

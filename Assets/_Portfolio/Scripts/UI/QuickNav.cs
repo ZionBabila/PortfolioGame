@@ -69,18 +69,17 @@ namespace Portfolio
 
         void SetOpen(bool value)
         {
-            if (value && !list.activeSelf) listShown = 0f; // unfold from the toggle each time
+            if (value && !list.activeSelf) { listShown = 0f; ListGroup().alpha = 0f; } // fade in each time it opens
             list.SetActive(value);
         }
+
+        CanvasGroup ListGroup() => list.TryGetComponent<CanvasGroup>(out var g) ? g : list.AddComponent<CanvasGroup>();
 
         void Update()
         {
             if (!skin || !list.activeSelf || listShown >= 1f) return;
             listShown = Mathf.Min(1f, listShown + Time.unscaledDeltaTime / 0.28f);
-            float back = UIEase.OutBack(listShown, 1.2f);
-            var rt = (RectTransform)list.transform;
-            rt.localScale = new Vector3(listScale.x, listScale.y * Mathf.Max(0.01f, back), 1f);
-            rt.localRotation = Quaternion.Euler(0, 0, 1.5f * (1f - back));
+            ListGroup().alpha = UIEase.OutCubic(listShown);
         }
 
         // ---------- Skin ----------

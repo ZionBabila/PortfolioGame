@@ -132,7 +132,7 @@ namespace Portfolio
             pr.anchoredPosition = new Vector2(-10, 5);
 
             // Each ticket gets its own small, repeatable tilt and a staggered deal-in.
-            t.restTilt = ((index * 7 + 3) % 5 - 2) * 1.1f;
+            t.restTilt = 0f; // straight cards: no hand-placed tilt
             t.tilt = t.restTilt;
             t.dealDelay = index * 0.09f;
             t.dealP = 0f;
@@ -230,12 +230,10 @@ namespace Portfolio
 
         void Apply()
         {
-            float back = UIEase.OutBack(dealP);
-            float tear = tearP >= 0f ? UIEase.InCubic(tearP) : 0f;
+            float tear = tearP >= 0f ? UIEase.InCubic(tearP) : 0f; // after a click the card just fades out
 
-            var pos = new Vector2(0f, lift - 40f * (1f - back)) + new Vector2(110f, 90f) * tear;
-            body.anchoredPosition = pos;
-            body.localRotation = Quaternion.Euler(0, 0, tilt + 9f * (1f - back) - 16f * tear);
+            body.anchoredPosition = new Vector2(0f, lift);
+            body.localRotation = Quaternion.Euler(0, 0, tilt);
             bodyGroup.alpha = UIEase.OutCubic(dealP) * (1f - tear);
 
             play.rectTransform.localScale = Vector3.one * playScale;

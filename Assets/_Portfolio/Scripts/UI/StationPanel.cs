@@ -272,21 +272,11 @@ namespace Portfolio
         {
             if (Skinned)
             {
-                // Motion table: open = up 40 px + 2°→0 with overshoot (~0.45 s); close = lift 24 px and fade (~0.25 s).
-                shown = Mathf.MoveTowards(shown, open ? 1f : 0f, Time.unscaledDeltaTime * (open ? 2.2f : 4f));
+                // Motion table (restyle): fades only. Open ~0.4 s, close ~0.25 s; no offset, no rotation.
+                shown = Mathf.MoveTowards(shown, open ? 1f : 0f, Time.unscaledDeltaTime * (open ? 2.5f : 4f));
                 group.alpha = UIEase.OutCubic(shown);
                 Layout(1f);
-                if (open)
-                {
-                    float back = UIEase.OutBack(shown);
-                    sheet.anchoredPosition += new Vector2(0f, -40f * (1f - back));
-                    sheet.localRotation = Quaternion.Euler(0, 0, 2f * (1f - back));
-                }
-                else
-                {
-                    sheet.anchoredPosition += new Vector2(0f, 24f * (1f - shown));
-                    sheet.localRotation = Quaternion.identity;
-                }
+                sheet.localRotation = Quaternion.identity;
                 return;
             }
 
