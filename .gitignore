@@ -123,3 +123,6 @@ InitTestScene*.unity*
 
 # Intermediate full-canvas layer PNGs; regenerate with Art/UI/tools/gen.html
 Art/UI/layers/
+
+# Brainstorm mockups (local only)
+.superpowers/

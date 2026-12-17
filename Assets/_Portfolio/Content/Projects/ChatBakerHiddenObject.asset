@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a231eea62523459793eb6f5551be206c, type: 3}
+  m_Name: ChatBakerHiddenObject
+  m_EditorClassIdentifier: Assembly-CSharp::Portfolio.ProjectData
+  title: ChatBaker Hidden Objects
+  tagline: Chet needs to play, but before the music he needs his medicine. Search the motel room for his scattered works.
+  year: 
+  category: "Game \xB7 Unity \xB7 WebGL"
+  cover: {fileID: 21300000, guid: a974b8a46deb8334c89d79f1a8bec397, type: 3}
+  coverFocus: {x: 0.5, y: 0.5}
+  accent: {r: 0.72156864, g: 0.54901963, b: 0.27450982, a: 1}
+  gallery:
+  - image: {fileID: 21300000, guid: af235d2f3860f6043a2c490422dd80fc, type: 3}
+    caption: The opening image
+  explodedView: {fileID: 0}
+  explodedCaption: 
+  challenge: 
+  solution: 
+  process: 
+  role: 
+  duration: 
+  context: 
+  tools: Unity (C#)
+  facts: []
+  links:
+  - label: Play on itch.io
+    url: https://zionbabila.itch.io/chatbakerhiddenobject

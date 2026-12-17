@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a231eea62523459793eb6f5551be206c, type: 3}
+  m_Name: Maskadu
+  m_EditorClassIdentifier: Assembly-CSharp::Portfolio.ProjectData
+  title: Maskadu
+  tagline: A game made with three other people in a game jam.
+  year: 
+  category: "Game \xB7 Unity \xB7 WebGL"
+  cover: {fileID: 21300000, guid: da9aedbbd34ccfe4fb254ceab474a1be, type: 3}
+  coverFocus: {x: 0.5, y: 0.5}
+  accent: {r: 0.88235295, g: 0.45490196, b: 0.20392157, a: 1}
+  gallery:
+  - image: {fileID: 21300000, guid: 2371ea13a7a11b648919c1902ada3de6, type: 3}
+    caption: The logo
+  explodedView: {fileID: 0}
+  explodedCaption: 
+  challenge: 
+  solution: 
+  process: 
+  role: 
+  duration: 
+  context: Game jam, team of four
+  tools: Unity (C#)
+  facts: []
+  links:
+  - label: Play on itch.io
+    url: https://hadarsa.itch.io/maskadu

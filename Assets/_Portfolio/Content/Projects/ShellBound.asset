@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a231eea62523459793eb6f5551be206c, type: 3}
+  m_Name: ShellBound
+  m_EditorClassIdentifier: Assembly-CSharp::Portfolio.ProjectData
+  title: ShellBound
+  tagline: A 2D platform game in a ruined, misty world, played by a hermit crab.
+  year: 
+  category: "Game \xB7 Unity \xB7 WebGL"
+  cover: {fileID: 21300000, guid: 0488afae2c17c664f8093ff620be7ad0, type: 3}
+  coverFocus: {x: 0.5, y: 0.5}
+  accent: {r: 0.76862746, g: 0.6431373, b: 0.3764706, a: 1}
+  gallery:
+  - image: {fileID: 21300000, guid: 5476b584f01bd854b8fe333fdc433692, type: 3}
+    caption: The opening screen
+  explodedView: {fileID: 0}
+  explodedCaption: 
+  challenge: 
+  solution: 
+  process: 
+  role: 
+  duration: 
+  context: 
+  tools: Unity (C#)
+  facts: []
+  links:
+  - label: Play on itch.io
+    url: https://zionbabila.itch.io/shellbound

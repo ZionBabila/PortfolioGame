@@ -173,6 +173,47 @@ namespace Portfolio.EditorTools
                 captions = { ["g1"] = "Lining up a grab", ["g2"] = "Top view: hold B to aim", ["g3"] = "Four claw types", ["g4"] = "The prizes" },
                 links = new[] { ("Play in the browser", "https://zionbabila.github.io/claw-machine-web/") },
             },
+            // The other games: only what is on their own title screens and itch pages. Fill in role, challenge and process by hand.
+            new Seed
+            {
+                key = "ShellBound", title = "ShellBound", station = "02_Games",
+                tagline = "A 2D platform game in a ruined, misty world, played by a hermit crab.",
+                category = "Game · Unity · WebGL",
+                accent = new Color32(196, 164, 96, 255),
+                tools = "Unity (C#)",
+                captions = { ["g1"] = "The opening screen" },
+                links = new[] { ("Play on itch.io", "https://zionbabila.itch.io/shellbound") },
+            },
+            new Seed
+            {
+                key = "Maskadu", title = "Maskadu", station = "02_Games",
+                tagline = "A game made with three other people in a game jam.",
+                category = "Game · Unity · WebGL", context = "Game jam, team of four",
+                accent = new Color32(225, 116, 52, 255),
+                tools = "Unity (C#)",
+                captions = { ["g1"] = "The logo" },
+                links = new[] { ("Play on itch.io", "https://hadarsa.itch.io/maskadu") },
+            },
+            new Seed
+            {
+                key = "WhereIsMyMind", title = "Where is my Mind", station = "02_Games",
+                tagline = "A game made with three other people in a game jam, set among graves and zombie hands.",
+                category = "Game · Unity · WebGL", context = "Game jam, team of four",
+                accent = new Color32(120, 80, 170, 255),
+                tools = "Unity (C#)",
+                captions = { ["g1"] = "The opening screen" },
+                links = new[] { ("Play on itch.io", "https://yoavidi.itch.io/where-is-my-mind") },
+            },
+            new Seed
+            {
+                key = "ChatBakerHiddenObject", title = "ChatBaker Hidden Objects", station = "02_Games",
+                tagline = "Chet needs to play, but before the music he needs his medicine. Search the motel room for his scattered works.",
+                category = "Game · Unity · WebGL",
+                accent = new Color32(184, 140, 70, 255),
+                tools = "Unity (C#)",
+                captions = { ["g1"] = "The opening image" },
+                links = new[] { ("Play on itch.io", "https://zionbabila.itch.io/chatbakerhiddenobject") },
+            },
         };
 
         [MenuItem("Portfolio/Content/Import Design Projects")]
