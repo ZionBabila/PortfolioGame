@@ -44,7 +44,7 @@ namespace Portfolio
         public static TicketCard ForProject(Transform parent, UISkin skin, ProjectData project, int index, TMP_FontAsset font, Action onClick)
         {
             var meta = string.IsNullOrEmpty(project.category) ? "PROJECT" : project.category.ToUpperInvariant();
-            var t = Create(parent, skin, project.title, meta, "Art_Project_Stroke", new Color32(227, 232, 242, 255), index, font);
+            var t = Create(parent, skin, project.title, meta, "Art_Project_Stroke", TintFor(project.title), index, font);
             if (project.cover)
             {
                 // A real cover beats the generic line drawing; crop it to fill the art window.
@@ -111,7 +111,7 @@ namespace Portfolio
             titleText.fontSizeMin = 10;
             titleText.fontSizeMax = 17;
             titleText.overflowMode = TextOverflowModes.Ellipsis;
-            var metaText = Text("Meta", t.body, skin.label ? skin.label : font, meta, 10, FontStyles.Normal, skin.inkSoft);
+            var metaText = Text("Meta", t.body, skin.body ? skin.body : font, meta, 10, FontStyles.Normal, skin.inkSoft);
             Stretch(metaText.rectTransform, 12, 10, 114, 42);
             metaText.alignment = TextAlignmentOptions.TopLeft;
             metaText.characterSpacing = 8;
@@ -122,14 +122,6 @@ namespace Portfolio
             perf.anchorMin = perf.anchorMax = new Vector2(0.5f, 0);
             perf.anchoredPosition = new Vector2(0, 38);
             perf.GetComponent<Image>().SetNativeSize();
-
-            var admit = Text("Admit", t.body, skin.label ? skin.label : font, "ADMIT ONE", 9, FontStyles.Bold, skin.inkSoft);
-            admit.rectTransform.anchorMin = Vector2.zero; admit.rectTransform.anchorMax = new Vector2(0.5f, 0);
-            admit.rectTransform.pivot = new Vector2(0, 0);
-            admit.rectTransform.sizeDelta = new Vector2(0, 30);
-            admit.rectTransform.anchoredPosition = new Vector2(12, 4);
-            admit.alignment = TextAlignmentOptions.MidlineLeft;
-            admit.characterSpacing = 6;
 
             t.playNormal = skin.Get("Ticket_Play_Normal");
             t.playPressed = skin.Get("Ticket_Play_Pressed");
@@ -163,12 +155,7 @@ namespace Portfolio
         static Color TintFor(string label)
         {
             var k = Key(label);
-            if (k.Contains("shellbound")) return new Color32(223, 233, 230, 255);
-            if (k.Contains("maskadu")) return new Color32(241, 224, 207, 255);
-            if (k.Contains("whereismymind")) return new Color32(230, 226, 239, 255);
-            if (k.Contains("chatbaker")) return new Color32(243, 230, 201, 255);
-            if (k.Contains("kaa")) return new Color32(223, 232, 213, 255);
-            return new Color32(227, 232, 242, 255);
+            return new Color32(0x2A, 0x1E, 0x15, 255); // a dark walnut tint behind the pictograms (the restyle has one tone)
         }
 
         static string Key(string s)

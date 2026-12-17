@@ -14,10 +14,12 @@ namespace Portfolio
     /// </summary>
     public class ProjectViewer : MonoBehaviour
     {
-        static readonly Color Ink = new(0.08f, 0.07f, 0.1f);
-        static readonly Color Paper = new(0.99f, 0.97f, 0.93f, 1f);
-        static readonly Color Muted = new(0.35f, 0.33f, 0.38f);
-        static readonly Color Stage = new(0.92f, 0.9f, 0.86f);
+        // The restyle: dark card, cream text. Without a ready skin the old light colors stay.
+        static UISkin Skin => UISkin.Default && UISkin.Default.IsReady ? UISkin.Default : null;
+        static Color Ink => Skin ? Skin.ink : new Color(0.08f, 0.07f, 0.1f);
+        static Color Paper => Skin ? Skin.card : new Color(0.99f, 0.97f, 0.93f, 1f);
+        static Color Muted => Skin ? Skin.inkSoft : new Color(0.35f, 0.33f, 0.38f);
+        static Color Stage => Skin ? Skin.paper : new Color(0.92f, 0.9f, 0.86f);
 
         [SerializeField, Range(0.4f, 0.75f)] float landscapeImageWidth = 0.6f;
         [SerializeField, Range(0.3f, 0.7f)] float portraitImageHeight = 0.48f;
@@ -83,7 +85,7 @@ namespace Portfolio
             var meta = Join("  ·  ", project.category, project.year);
             if (meta.Length > 0) AddText(meta.ToUpperInvariant(), 24, FontStyles.Bold, accent);
             AddText(project.title, 56, FontStyles.Bold, Ink);
-            if (!string.IsNullOrEmpty(project.tagline)) AddText(project.tagline, 30, FontStyles.Italic, Muted);
+            if (!string.IsNullOrEmpty(project.tagline)) AddText(project.tagline, 30, FontStyles.Normal, Muted);
 
             var facts = new List<string>();
             AddFact(facts, "Role", project.role);
@@ -220,7 +222,7 @@ namespace Portfolio
 
             slideLabel = Label("Slide", media, 24, FontStyles.Bold, Ink);
             Bar(slideLabel.rectTransform, top: true, 60, 28);
-            caption = Label("Caption", media, 26, FontStyles.Italic, Muted);
+            caption = Label("Caption", media, 26, FontStyles.Normal, Muted);
             Bar(caption.rectTransform, top: false, 76, 28);
             caption.alignment = TextAlignmentOptions.Center;
 
@@ -284,7 +286,7 @@ namespace Portfolio
             paper.color = Color.white;
             foreach (var o in card.GetComponents<Outline>()) o.enabled = false;
             var drop = card.gameObject.AddComponent<Shadow>();
-            drop.effectColor = new Color(skin.ink.r, skin.ink.g, skin.ink.b, 0.3f);
+            drop.effectColor = skin.ShadowColor(0.3f);
             drop.effectDistance = new Vector2(6, -10);
             media.GetComponent<Image>().color = skin.paperEdge;
             accentBar.gameObject.SetActive(false);
@@ -396,7 +398,7 @@ namespace Portfolio
             var title = CardText(rt, font, project.title + "  →", 34, FontStyles.Bold, Ink);
             Stretch(title.rectTransform, textLeft, 20, 18, 75);
             title.alignment = TextAlignmentOptions.BottomLeft;
-            var tagline = CardText(rt, font, project.tagline, 24, FontStyles.Italic, Muted);
+            var tagline = CardText(rt, font, project.tagline, 24, FontStyles.Normal, Muted);
             Stretch(tagline.rectTransform, textLeft, 20, 80, 12);
             tagline.alignment = TextAlignmentOptions.TopLeft;
             tagline.overflowMode = TextOverflowModes.Ellipsis;

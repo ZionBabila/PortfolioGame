@@ -74,18 +74,20 @@ namespace Portfolio
             }
             if (sheet.TryGetComponent<Outline>(out var outline)) outline.enabled = false;
             var drop = sheet.gameObject.AddComponent<Shadow>();
-            drop.effectColor = new Color(skin.ink.r, skin.ink.g, skin.ink.b, 0.22f);
+            drop.effectColor = skin.ShadowColor(0.22f);
             drop.effectDistance = new Vector2(5, -8);
             if (accentBar) accentBar.gameObject.SetActive(false);
 
             // Typed-letter voice; the small kind label is the letterhead.
-            skin.Type(title, FontStyles.Bold);
-            skin.Type(subtitle, FontStyles.Italic);
+            skin.Title(title);
+            skin.Title(subtitle);
             skin.Type(body);
-            if (body) body.fontSize = Mathf.Min(body.fontSize, 29f); // Courier runs wider than Roboto
-            if (title) title.fontSize = Mathf.Min(title.fontSize, 54f);
+            if (body) body.fontSize = Mathf.Min(body.fontSize, 27f);
+            if (title) title.fontSize = 66f;   // Amatic SC runs small and narrow
+            if (subtitle) subtitle.fontSize = 34f;
             skin.Label(kindLabel, 10f);
-            if (subtitle) subtitle.color = skin.inkSoft;
+            if (subtitle) { subtitle.color = Color.white; UISkin.ApplySubheadGradient(subtitle, skin); } // the gradient is the color
+            if (kindLabel) kindLabel.color = skin.brass;
             if (title) title.color = skin.ink;
             if (body) body.color = skin.ink;
 

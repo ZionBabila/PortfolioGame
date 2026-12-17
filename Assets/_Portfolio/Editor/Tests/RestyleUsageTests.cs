@@ -1,0 +1,107 @@
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+
+namespace Portfolio.EditorTools.Tests
+{
+    /// <summary>The scripts use the restyle fonts through UISkin and keep nothing of the paper-era look.</summary>
+    public class RestyleUsageTests
+    {
+        const string Scripts = "Assets/_Portfolio/Scripts";
+
+        static string[] Sources(params string[] skipFiles) =>
+            Directory.GetFiles(Scripts, "*.cs", SearchOption.AllDirectories)
+                .Where(p => !skipFiles.Any(s => p.Replace('\\', '/').EndsWith(s)))
+                .ToArray();
+
+        static UISkin SkinWithFonts()
+        {
+            var skin = ScriptableObject.CreateInstance<UISkin>();
+            skin.title = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Portfolio/Art/Fonts/AmaticSC-Bold SDF.asset");
+            skin.body = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Portfolio/Art/Fonts/WorkSans SDF.asset");
+            return skin;
+        }
+
+        static TextMeshProUGUI NewText()
+        {
+            var go = new GameObject("t", typeof(RectTransform));
+            return go.AddComponent<TextMeshProUGUI>();
+        }
+
+        [Test]
+        public void Title_UsesTheTitleFont()
+        {
+            var skin = SkinWithFonts(); var t = NewText();
+            skin.Title(t);
+            Assert.AreSame(skin.title, t.font);
+            Object.DestroyImmediate(t.gameObject);
+        }
+
+        [Test]
+        public void Type_UsesTheBodyFont_AndNeverItalic()
+        {
+            var skin = SkinWithFonts(); var t = NewText();
+            skin.Type(t, FontStyles.Italic);
+            Assert.AreSame(skin.body, t.font);
+            Assert.IsFalse((t.fontStyle & FontStyles.Italic) != 0, "the restyle has no italics");
+            Object.DestroyImmediate(t.gameObject);
+        }
+
+        [Test]
+        public void Label_UsesTheBodyFont()
+        {
+            var skin = SkinWithFonts(); var t = NewText();
+            skin.Label(t, 2f);
+            Assert.AreSame(skin.body, t.font);
+            Object.DestroyImmediate(t.gameObject);
+        }
+
+        [Test]
+        public void Shadow_IsBlack_NotTheCreamInk()
+        {
+            var skin = SkinWithFonts();
+            var c = skin.ShadowColor(0.4f);
+            Assert.AreEqual(0f, c.r + c.g + c.b, 0.001f);
+            Assert.AreEqual(0.4f, c.a, 0.001f);
+        }
+
+        [Test]
+        public void NoScript_UsesTheOldTypewriterOrLabelFonts()
+        {
+            foreach (var p in Sources("UI/UISkin.cs"))
+            {
+                var s = File.ReadAllText(p);
+                Assert.IsFalse(s.Contains(".typewriter"), p + " still reads skin.typewriter");
+                Assert.IsFalse(s.Contains("skin.label"), p + " still reads skin.label");
+            }
+        }
+
+        [Test]
+        public void NoScript_CastsCreamShadows()
+        {
+            foreach (var p in Sources("UI/UISkin.cs"))
+                StringAssert.DoesNotContain("effectColor = new Color(skin.ink", File.ReadAllText(p), p);
+        }
+
+        [Test]
+        public void NoUiScript_UsesItalicsOrAdmitOneTickets()
+        {
+            // SlotMachineUI is rebuilt in the fortune-machine plan.
+            foreach (var p in Sources("Slot/SlotMachineUI.cs", "UI/UISkin.cs"))
+            {
+                var s = File.ReadAllText(p);
+                Assert.IsFalse(s.Contains("FontStyles.Italic"), p + " uses italics");
+                Assert.IsFalse(s.Contains("ADMIT ONE"), p + " still prints ADMIT ONE");
+            }
+        }
+
+        [Test]
+        public void StationPanel_AppliesTheSubheadGradient()
+        {
+            StringAssert.Contains("ApplySubheadGradient(subtitle", File.ReadAllText(Scripts + "/UI/StationPanel.cs"));
+        }
+    }
+}

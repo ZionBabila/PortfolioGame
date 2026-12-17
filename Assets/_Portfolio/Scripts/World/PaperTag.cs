@@ -12,7 +12,7 @@ namespace Portfolio
         public static float Dress(TMP_Text label, UISkin skin, string seed)
         {
             if (!label || !skin || !skin.IsReady) return 0f;
-            skin.Type(label, FontStyles.Bold);
+            skin.Title(label);
             label.color = skin.ink;
             label.outlineWidth = 0f;
             label.ForceMeshUpdate();
@@ -28,7 +28,7 @@ namespace Portfolio
             var shade = Part(label, "Tag Shadow", paper.sprite, new Vector3(b.center.x + 0.07f, b.center.y - 0.1f, 0.09f), order - 4);
             shade.drawMode = SpriteDrawMode.Sliced;
             shade.size = paper.size;
-            shade.color = new Color(skin.ink.r, skin.ink.g, skin.ink.b, 0.28f);
+            shade.color = skin.ShadowColor(0.5f);
 
             var line = Part(label, "Underline", skin.Get("Underline_Stroke"), new Vector3(b.center.x, b.min.y - 0.1f, 0.03f), order - 1);
             if (line.sprite) line.transform.localScale = new Vector3(b.size.x / line.sprite.bounds.size.x, 1.2f, 1f);

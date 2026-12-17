@@ -97,7 +97,7 @@ namespace Portfolio
             }
             foreach (var o in list.GetComponents<Outline>()) o.enabled = false;
             var drop = list.AddComponent<Shadow>();
-            drop.effectColor = new Color(skin.ink.r, skin.ink.g, skin.ink.b, 0.22f);
+            drop.effectColor = skin.ShadowColor(0.22f);
             drop.effectDistance = new Vector2(4, -6);
             ((RectTransform)list.transform).pivot = new Vector2(0.5f, 1f);
             listScale = list.transform.localScale;

@@ -23,12 +23,12 @@ namespace Portfolio
             var hint = canvas.Find("Hint");
             if (hint && hint.TryGetComponent<TMP_Text>(out var text))
             {
-                skin.Type(text, FontStyles.Italic);
-                // Paper-colored type with an ink edge: the studio floor is dark concrete.
-                text.color = skin.paper;
+                skin.Type(text, FontStyles.Normal);
+                // Cream type with a black edge: the studio floor is dark concrete.
+                text.color = skin.ink;
                 text.characterSpacing = 2f;
                 text.outlineWidth = 0.2f;
-                text.outlineColor = (Color32)skin.ink;
+                text.outlineColor = (Color32)Color.black;
             }
         }
     }

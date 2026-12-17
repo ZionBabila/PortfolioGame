@@ -76,7 +76,7 @@ namespace Portfolio.Slot
             tag.text = "Zion";
             tag.fontSize = 3.2f; tag.alignment = TextAlignmentOptions.Center; tag.fontStyle = FontStyles.Bold;
             tag.rectTransform.sizeDelta = new Vector2(4, 1);
-            if (UISkin.Default && UISkin.Default.typewriter) tag.font = UISkin.Default.typewriter;
+            if (UISkin.Default && UISkin.Default.title) tag.font = UISkin.Default.title;
             tag.color = UISkin.Default ? UISkin.Default.accent : Color.red;
             tag.outlineWidth = 0.2f; tag.outlineColor = new Color32(43, 38, 34, 255);
             z.label = tag;

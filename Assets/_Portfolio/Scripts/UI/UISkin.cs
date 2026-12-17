@@ -107,21 +107,32 @@ namespace Portfolio
 
         public Sprite Sliced(string layerName, float border) => Sliced(layerName, Vector4.one * border);
 
-        /// <summary>Sets <paramref name="t"/> to the typewriter face (falls back to whatever it had).</summary>
+        /// <summary>Sets <paramref name="t"/> to the body face (Work Sans). The restyle has no italics: that style flag is dropped.</summary>
         public void Type(TMP_Text t, FontStyles style = FontStyles.Normal)
         {
             if (!t) return;
-            if (typewriter) t.font = typewriter;
-            t.fontStyle = style;
+            if (body) t.font = body;
+            t.fontStyle = style & ~FontStyles.Italic;
         }
 
-        /// <summary>Sets <paramref name="t"/> to the small-label face.</summary>
+        /// <summary>Sets <paramref name="t"/> to the title face (Amatic SC): station titles, sub headlines, ticket titles.</summary>
+        public void Title(TMP_Text t)
+        {
+            if (!t) return;
+            if (title) t.font = title;
+            t.fontStyle = FontStyles.Normal; // Amatic SC Bold is already the weight we want
+        }
+
+        /// <summary>Sets <paramref name="t"/> to the small-label face (Work Sans) with letter spacing.</summary>
         public void Label(TMP_Text t, float spacing = 0f)
         {
             if (!t) return;
-            if (label) t.font = label;
+            if (body) t.font = body;
             t.characterSpacing = spacing;
         }
+
+        /// <summary>Drop shadows under panels are black; the ink token is now the light text color.</summary>
+        public Color ShadowColor(float alpha) => new Color(0f, 0f, 0f, alpha);
 
         void OnValidate() => byName = null;
     }

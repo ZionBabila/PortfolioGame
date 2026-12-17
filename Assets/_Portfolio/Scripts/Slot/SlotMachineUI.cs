@@ -272,8 +272,8 @@ namespace Portfolio.Slot
             skin = UISkin.Default;
             if (skin && !skin.IsReady) skin = null;
             if (skin) { ink = skin.ink; paper = skin.paper; accent = skin.accent; soft = skin.inkSoft; }
-            typeFont = skin && skin.typewriter ? skin.typewriter : TMP_Settings.defaultFontAsset;
-            labelFont = skin && skin.label ? skin.label : typeFont;
+            typeFont = skin && skin.body ? skin.body : TMP_Settings.defaultFontAsset;
+            labelFont = skin && skin.body ? skin.body : typeFont;
             var root = (RectTransform)transform;
             sfx = gameObject.AddComponent<AudioSource>();
             sfx.playOnAwake = false; sfx.spatialBlend = 0f;

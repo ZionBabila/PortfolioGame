@@ -67,13 +67,13 @@ namespace Portfolio
             }
             foreach (var o in card.GetComponents<Outline>()) o.enabled = false;
             var drop = card.gameObject.AddComponent<Shadow>();
-            drop.effectColor = new Color(skin.ink.r, skin.ink.g, skin.ink.b, 0.25f);
+            drop.effectColor = skin.ShadowColor(0.25f);
             drop.effectDistance = new Vector2(5, -8);
 
             skin.Label(speakerLabel, 6f);
-            skin.Type(greetingLabel, FontStyles.Italic);
+            skin.Type(greetingLabel, FontStyles.Normal);
             skin.Type(questionLabel, FontStyles.Bold);
-            skin.Type(replyLabel, FontStyles.Italic);
+            skin.Type(replyLabel, FontStyles.Normal);
             if (speakerLabel) speakerLabel.color = skin.accent;
             if (greetingLabel) greetingLabel.color = skin.inkSoft;
             if (questionLabel) questionLabel.color = skin.ink;
@@ -85,7 +85,7 @@ namespace Portfolio
             if (runLabel)
             {
                 runLabel.color = skin.inkSoft;
-                runLabel.fontStyle = FontStyles.Italic | FontStyles.Underline;
+                runLabel.fontStyle = FontStyles.Underline;
             }
         }
 

@@ -117,8 +117,8 @@ namespace Portfolio.Slot
         {
             skin = UISkin.Default;
             if (skin && !skin.IsReady) skin = null;
-            typeFont = skin && skin.typewriter ? skin.typewriter : TMP_Settings.defaultFontAsset;
-            labelFont = skin && skin.label ? skin.label : typeFont;
+            typeFont = skin && skin.title ? skin.title : TMP_Settings.defaultFontAsset;
+            labelFont = skin && skin.body ? skin.body : typeFont;
             var ink = skin ? skin.ink : new Color(0.17f, 0.15f, 0.13f);
             var paper = skin ? skin.paper : new Color(0.94f, 0.91f, 0.86f);
             var accent = skin ? skin.accent : new Color(0.89f, 0.38f, 0.12f);
@@ -160,7 +160,7 @@ namespace Portfolio.Slot
             var title = Text("Title", col, 54, FontStyles.Bold, ink, TextAlignmentOptions.Left, typeFont);
             title.text = "Discover what you need to know.";
             titleText = title;
-            var sub = Text("Sub", col, 30, FontStyles.Italic, soft, TextAlignmentOptions.Left, typeFont);
+            var sub = Text("Sub", col, 30, FontStyles.Normal, soft, TextAlignmentOptions.Left, typeFont);
             sub.text = "Tell me who you are, and the fortune machine will reveal what matters to you.";
 
             var grid = UIObj("Roles", col);
@@ -187,7 +187,7 @@ namespace Portfolio.Slot
             var name = Text("Name", rt, 34, FontStyles.Bold, ink, TextAlignmentOptions.TopLeft, labelFont);
             Stretch(name.rectTransform, 34, 24, 22, 70);
             name.text = Visitor.Title(role);
-            var blurb = Text("Blurb", rt, 22, FontStyles.Italic, soft, TextAlignmentOptions.TopLeft, typeFont);
+            var blurb = Text("Blurb", rt, 22, FontStyles.Normal, soft, TextAlignmentOptions.TopLeft, typeFont);
             Stretch(blurb.rectTransform, 34, 24, 78, 14);
             blurb.text = Visitor.Blurb(role);
             if (skin) StampButton.Apply(go, skin, index, paperBacking: true); else go.GetComponent<Image>().color = new Color(0.97f, 0.96f, 0.92f);

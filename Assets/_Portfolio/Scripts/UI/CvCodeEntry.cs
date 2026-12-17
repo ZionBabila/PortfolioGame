@@ -44,9 +44,9 @@ namespace Portfolio
         {
             var ink = skin ? skin.ink : new Color(0.17f, 0.15f, 0.13f);
             var soft = skin ? skin.inkSoft : new Color(0.43f, 0.39f, 0.35f);
-            var typeFont = skin && skin.typewriter ? skin.typewriter : font;
+            var typeFont = skin && skin.body ? skin.body : font;
 
-            var prompt = Text("Prompt", root, 24, FontStyles.Italic, soft, typeFont);
+            var prompt = Text("Prompt", root, 24, FontStyles.Normal, soft, typeFont);
             // A locked station already shows the "contact Zion" note as its body; don't say it twice.
             prompt.text = onUnlock != null ? "Got a code from Zion? Type it here." : access.prompt;
 
@@ -70,7 +70,7 @@ namespace Portfolio
             ub.onClick.AddListener(Submit);
             if (skin) StampButton.Apply(unlock.gameObject, skin, stampIndex);
 
-            message = Text("Message", root, 22, FontStyles.Italic, soft, typeFont);
+            message = Text("Message", root, 22, FontStyles.Normal, soft, typeFont);
             message.text = "";
 
             download = Instantiate(linkTemplate, root);
@@ -142,7 +142,7 @@ namespace Portfolio
 
             var area = UIObj("Text Area", rt); Stretch(area, 22, 22, 8, 8);
             area.gameObject.AddComponent<RectMask2D>();
-            var placeholder = Text("Placeholder", area, 28, FontStyles.Italic, new Color(soft.r, soft.g, soft.b, 0.7f), font);
+            var placeholder = Text("Placeholder", area, 28, FontStyles.Normal, new Color(soft.r, soft.g, soft.b, 0.7f), font);
             Stretch(placeholder.rectTransform);
             placeholder.text = "Your code";
             placeholder.alignment = TextAlignmentOptions.MidlineLeft;
