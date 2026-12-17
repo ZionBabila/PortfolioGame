@@ -40,14 +40,18 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
-        public void Stamp_IsSolidYellow_AndInkedIsDarker()
+        public void Stamp_IsAYellowOutlinedGhost_AndInkedAddsAYellowFill()
         {
-            var n = Load("Stamp_Normal").GetPixel(32, 32);
-            var i = Load("Stamp_Inked").GetPixel(32, 32);
-            Assert.AreEqual(0xF8 / 255f, n.r, 0.02f);
-            Assert.AreEqual(0xD2 / 255f, n.g, 0.02f);
-            Assert.AreEqual(0x3B / 255f, n.b, 0.02f);
-            Assert.Less(i.g, n.g);
+            // Labels on stamps are cream, so the stamp body must stay dark; the yellow is the outline.
+            var nt = Load("Stamp_Normal"); var it = Load("Stamp_Inked");
+            var edge = nt.GetPixel(0, 32);
+            Assert.AreEqual(0xF8 / 255f, edge.r, 0.02f);
+            Assert.AreEqual(0xD2 / 255f, edge.g, 0.02f);
+            Assert.AreEqual(1f, edge.a, 0.02f);
+            var n = nt.GetPixel(32, 32); var i = it.GetPixel(32, 32);
+            Assert.Less(n.grayscale, 0.15f, "normal body is dark");
+            Assert.Less(i.grayscale, 0.45f, "inked body stays dark enough for cream text");
+            Assert.Greater(i.r - n.r, 0.05f, "inked adds a yellow fill");
         }
 
         [Test]

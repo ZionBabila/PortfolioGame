@@ -140,7 +140,7 @@ namespace Portfolio
             bool locked = data.locked && !CvAccess.Unlocked;
             SetText(body, locked && CvAccess.Default ? CvAccess.Default.lockedNote : data.BodyNow);
             if (accentBar) accentBar.color = data.accent;
-            if (kindLabel) kindLabel.color = data.accent;
+            if (kindLabel && !Skinned) kindLabel.color = data.accent; // skinned panels keep the brass kind label
 
             picture.sprite = data.image;
             picture.gameObject.SetActive(data.image && !locked);

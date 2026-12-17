@@ -23,6 +23,7 @@ namespace Portfolio
         StrokeDraw artDraw;
         Sprite playNormal, playPressed;
         Color ink, accent;
+        TMP_Text playLabel;
         string url;
         Action onClick;
 
@@ -130,6 +131,10 @@ namespace Portfolio
             pr.anchorMin = pr.anchorMax = pr.pivot = new Vector2(1, 0);
             t.play.SetNativeSize();
             pr.anchoredPosition = new Vector2(-10, 5);
+            // The pill sprite is an empty outline; the word is live text so it follows the fonts.
+            t.playLabel = Text("PlayLabel", pr, skin.body ? skin.body : font, "PLAY", 12, FontStyles.Bold, skin.accent);
+            Stretch(t.playLabel.rectTransform);
+            t.playLabel.alignment = TextAlignmentOptions.Center; t.playLabel.characterSpacing = 6; t.playLabel.raycastTarget = false;
 
             // Each ticket gets its own small, repeatable tilt and a staggered deal-in.
             t.restTilt = 0f; // straight cards: no hand-placed tilt
@@ -179,20 +184,21 @@ namespace Portfolio
         {
             over = false;
             if (artDraw.enabled) art.color = ink;
-            if (tearP < 0f) play.sprite = playNormal;
+            if (tearP < 0f) { play.sprite = playNormal; if (playLabel) playLabel.color = accent; }
         }
 
         public void OnPointerDown(PointerEventData e)
         {
             if (tearP >= 0f) return;
             play.sprite = playPressed ? playPressed : playNormal;
+            if (playLabel) playLabel.color = new Color32(0x1A, 0x13, 0x05, 255); // dark text on the filled pill
             // WebGL popup blockers only allow opening a tab from inside the browser's own click handler.
             if (WebLinks.DeferToPointerUp && !string.IsNullOrEmpty(url)) WebLinks.ArmForPointerUp(url);
         }
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (tearP >= 0f || e.dragging) { play.sprite = playNormal; return; }
+            if (tearP >= 0f || e.dragging) { play.sprite = playNormal; if (playLabel) playLabel.color = accent; return; }
             if (!WebLinks.DeferToPointerUp && !string.IsNullOrEmpty(url)) WebLinks.OpenNow(url);
             tearP = 0f;
             over = false;

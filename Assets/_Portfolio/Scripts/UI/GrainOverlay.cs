@@ -11,7 +11,7 @@ namespace Portfolio
     public class GrainOverlay : MonoBehaviour
     {
         const int TileSize = 256;
-        const float MaxAlpha = 0.14f;   // mean grain strength ends up around 0.07
+        const float MaxAlpha = 0.10f;   // mean grain strength ends up around 0.05
         const float Step = 1f / 12f;
 
         RawImage image;

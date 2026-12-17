@@ -99,6 +99,19 @@ namespace Portfolio.EditorTools.Tests
         }
 
         [Test]
+        public void TicketCard_PlayPillCarriesItsOwnLabel()
+        {
+            // The new pill sprite has no baked-in text.
+            StringAssert.Contains("\"PLAY\"", File.ReadAllText(Scripts + "/UI/TicketCard.cs"));
+        }
+
+        [Test]
+        public void StationPanel_KeepsTheKindLabelBrass()
+        {
+            StringAssert.Contains("!Skinned) kindLabel.color = data.accent", File.ReadAllText(Scripts + "/UI/StationPanel.cs"));
+        }
+
+        [Test]
         public void StationPanel_AppliesTheSubheadGradient()
         {
             StringAssert.Contains("ApplySubheadGradient(subtitle", File.ReadAllText(Scripts + "/UI/StationPanel.cs"));

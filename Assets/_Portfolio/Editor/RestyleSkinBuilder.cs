@@ -33,8 +33,8 @@ namespace Portfolio.EditorTools
                 ["BG_Card"] = Panel(256, skin.card, skin.paperEdge, 0.03f, 2),
                 ["Art_Area"] = Panel(128, new Color32(0x09, 0x05, 0x03, 255), new Color32(0x09, 0x05, 0x03, 255), 0.02f, 3),
                 ["Underline_Stroke"] = FadingLine(512, 4, Brass),
-                ["Stamp_Normal"] = Flat(64, Yellow, 1.0f, true),
-                ["Stamp_Inked"] = Flat(64, Yellow, 0.88f, false),
+                ["Stamp_Normal"] = GhostStamp(64, new Color(0.05f, 0.03f, 0.02f, 0.92f)),
+                ["Stamp_Inked"] = GhostStamp(64, Color.Lerp(new Color(0.05f, 0.03f, 0.02f, 1f), Yellow, 0.22f)),
                 ["Ticket_Play_Normal"] = Pill(128, 48, Yellow, false),
                 ["Ticket_Play_Pressed"] = Pill(128, 48, Yellow, true),
                 ["Btn_Close_Normal"] = CloseX(64, Cream),
@@ -119,13 +119,16 @@ namespace Portfolio.EditorTools
             t.SetPixels(px); t.Apply(); return t;
         }
 
-        static Texture2D Flat(int size, Color yellow, float shade, bool lightTopEdge)
+        /// <summary>A stamp is a yellow outline around a dark body, so the cream label on it always reads.</summary>
+        static Texture2D GhostStamp(int size, Color body)
         {
-            var t = New(size, size); var px = new Color[size * size];
-            var c = new Color(yellow.r * shade, yellow.g * shade, yellow.b * shade, 1f);
-            var hi = Color.Lerp(c, Color.white, 0.35f);
+            var t = New(size, size); var px = new Color[size * size]; const int line = 2;
             for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++) px[y * size + x] = lightTopEdge && y == size - 1 ? hi : c;
+                for (int x = 0; x < size; x++)
+                {
+                    bool onLine = x < line || y < line || x >= size - line || y >= size - line;
+                    px[y * size + x] = onLine ? Yellow : body;
+                }
             t.SetPixels(px); t.Apply(); return t;
         }
 
