@@ -77,3 +77,10 @@ WebGL build on GitHub Pages: https://zionbabila.github.io/PortfolioGame/ . The o
 ## What cannot run without the owner's PC
 Unity Editor work, Blender, and WebGL builds need the Windows PC. From a cloud session you can edit C#, station content
 (`.asset` YAML), docs and scripts, commit and push — but you can't compile, play-test or build; say so when relevant.
+
+## The restyle (Dec 2026)
+The UI look is Zion's own: black grainy surfaces (grain baked into the sprites, never a layer over the screen), cream text, Amatic SC titles (yellow-gradient sub headline), Work Sans body, black text buttons, brass fading lines, fade-only motion, no orange. Spec: `Docs/superpowers/specs/2026-12-17-portfolio-restyle-design.md`; plan: `Docs/superpowers/plans/2026-12-17-portfolio-restyle-skin.md`.
+- Rebuild the skin: `Portfolio/UI/Build Restyle Skin` (generated sprites), then `Portfolio/UI/Build Restyle Ink Sprites (needs GPU)` (run without -nographics; recolors the PSD's ink/orange sprites). Fonts: `Portfolio/UI/Set Up Restyle Fonts`.
+- Tests: EditMode, `Assets/_Portfolio/Editor/Tests` (source-scan tests guard against italics, cream shadows, bounce/shake, full-screen grain).
+- Stop any local test server before a WebGL build: it locks `Builds/WebGL`.
+- Still to do: the 3D fortune machine (separate plan); its 2D screen is the old art, partly recolored.
