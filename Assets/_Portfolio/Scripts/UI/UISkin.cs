@@ -14,18 +14,31 @@ namespace Portfolio
     {
         public List<Sprite> sprites = new();
 
-        [Header("Tokens (Docs/UI_PSD_Spec.md)")]
-        public Color paper = new Color32(239, 233, 220, 255);
-        public Color paperEdge = new Color32(217, 208, 189, 255);
-        public Color card = new Color32(248, 244, 234, 255);
-        public Color ink = new Color32(43, 38, 34, 255);
-        public Color inkSoft = new Color32(109, 100, 90, 255);
-        public Color accent = new Color32(226, 97, 31, 255);
+        /// <summary>The sprite names the scripts ask for by layer name. The restyle builder must supply every one.</summary>
+        public static readonly string[] RequiredSprites =
+        {
+            "BG_Paper", "BG_Card", "Btn_Close_Normal", "Btn_Close_Hover", "Logo_Stroke", "Underline_Stroke", "Stamp_Normal",
+            "Stamp_Inked", "Ticket_Shadow", "Ticket_Play_Normal", "Ticket_Play_Pressed", "Perforation", "Art_Area",
+        };
 
-        [Header("Type (filled by Portfolio → UI → Set Up Workshop Fonts)")]
-        [Tooltip("Courier Prime: titles, body, the typed-letter voice. Bold comes from its weight table.")]
+        // The restyle: the field names are the old ones, the meaning is new. paper/card are the dark surfaces,
+        // ink is the light (cream) text color, accent is the yellow from the Babilanur logo, brass the thin lines.
+        [Header("Tokens (Docs/superpowers/specs/2026-12-17-portfolio-restyle-design.md)")]
+        public Color paper = new Color32(0x0D, 0x08, 0x05, 255);
+        public Color paperEdge = new Color32(0x24, 0x18, 0x12, 255);
+        public Color card = new Color32(0x17, 0x10, 0x0B, 255);
+        public Color ink = new Color32(0xEF, 0xE9, 0xDC, 255);
+        public Color inkSoft = new Color32(0xB9, 0xAD, 0x98, 255);
+        public Color accent = new Color32(0xF8, 0xD2, 0x3B, 255);
+        public Color brass = new Color32(0xC4, 0xA1, 0x65, 255);
+
+        [Header("Type (filled by Portfolio → UI → Set Up Restyle Fonts)")]
+        [Tooltip("Amatic SC: station titles, sub headlines, ticket titles, chips.")]
+        public TMP_FontAsset title;
+        [Tooltip("Work Sans: body text and small labels, buttons, menus.")]
+        public TMP_FontAsset body;
+        [Tooltip("Old fonts, no longer used by the restyle.")]
         public TMP_FontAsset typewriter;
-        [Tooltip("Work Sans: small labels, buttons, menus.")]
         public TMP_FontAsset label;
 
         static UISkin cached;
@@ -43,6 +56,19 @@ namespace Portfolio
         }
 
         public bool IsReady => sprites.Count > 0;
+
+        /// <summary>
+        /// The sub headline look: the accent yellow at the top fading to a deeper yellow at the bottom (never transparent,
+        /// so it can't be mistaken for a control). Uses <paramref name="skin"/>, or the Resources skin when null.
+        /// </summary>
+        public static void ApplySubheadGradient(TMP_Text t, UISkin skin = null)
+        {
+            skin = skin ? skin : Default;
+            Color top = skin ? skin.accent : (Color)new Color32(0xF8, 0xD2, 0x3B, 255);
+            var bottom = new Color(top.r * 0.55f, top.g * 0.55f, top.b * 0.55f, 1f);
+            t.enableVertexGradient = true;
+            t.colorGradient = new VertexGradient(top, top, bottom, bottom);
+        }
 
         public void SetSprites(List<Sprite> list)
         {

@@ -18,6 +18,35 @@ namespace Portfolio.EditorTools
         // Hebrew isn't in Roboto; Heebo is its Hebrew companion (same design), so it fills in Hebrew text.
         const string HebrewFontFile = "Heebo.ttf";
 
+        const string SkinPath = "Assets/_Portfolio/Resources/UISkin.asset";
+
+        /// <summary>
+        /// The restyle fonts: Amatic SC for titles (with Work Sans tried first for glyphs it lacks, like → and ·),
+        /// Work Sans for body text, and the new color tokens on the saved skin asset.
+        /// </summary>
+        [MenuItem("Portfolio/UI/Set Up Restyle Fonts")]
+        public static void SetUpRestyleFonts()
+        {
+            CreateFontAssets();
+            var amatic = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontsDir + "/AmaticSC-Bold SDF.asset");
+            var work = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontsDir + "/WorkSans SDF.asset");
+            var skin = AssetDatabase.LoadAssetAtPath<UISkin>(SkinPath);
+            if (!amatic || !work || !skin) { Debug.LogError("[Portfolio] Restyle fonts: Amatic SC, Work Sans or the UISkin asset is missing."); return; }
+
+            amatic.fallbackFontAssetTable.Remove(work);
+            amatic.fallbackFontAssetTable.Insert(0, work);
+            EditorUtility.SetDirty(amatic);
+
+            var tokens = ScriptableObject.CreateInstance<UISkin>(); // the field defaults are the new palette
+            skin.title = amatic; skin.body = work;
+            skin.paper = tokens.paper; skin.paperEdge = tokens.paperEdge; skin.card = tokens.card;
+            skin.ink = tokens.ink; skin.inkSoft = tokens.inkSoft; skin.accent = tokens.accent; skin.brass = tokens.brass;
+            Object.DestroyImmediate(tokens);
+            EditorUtility.SetDirty(skin);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Portfolio] Restyle fonts and tokens set on UISkin.");
+        }
+
         [MenuItem("Portfolio/Fonts/Create TMP Font Assets From Art Fonts")]
         public static void CreateFontAssets()
         {
