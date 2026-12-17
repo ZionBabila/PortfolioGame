@@ -191,7 +191,7 @@ namespace Portfolio.EditorTools
                 category = "Game · Unity · WebGL", context = "Game jam, team of four",
                 accent = new Color32(225, 116, 52, 255),
                 tools = "Unity (C#)",
-                captions = { ["g1"] = "The logo" },
+                captions = { ["g1"] = "The logo", ["g2"] = "Mask 1", ["g3"] = "Mask 2", ["g4"] = "Mask 3", ["g5"] = "Mask 4", ["g6"] = "Mask 5", ["g7"] = "Mask 6", ["g8"] = "Mask 7", ["g9"] = "Mask 8", ["g10"] = "Mask 9", ["g11"] = "Mask 10" },
                 links = new[] { ("Play on itch.io", "https://hadarsa.itch.io/maskadu") },
             },
             new Seed
@@ -307,6 +307,9 @@ namespace Portfolio.EditorTools
 
         /// <summary>Batch entry: rebuild only the Claw Controller gallery (after adding a photo).</summary>
         public static void RefreshClawController() => RefreshImages("ClawController");
+
+        /// <summary>Batch entry: rebuild only the Maskadu gallery (after adding mask drawings).</summary>
+        public static void RefreshMaskadu() => RefreshImages("Maskadu");
 
         static Dictionary<string, Sprite> ImportSprites(string dir, string key)
         {

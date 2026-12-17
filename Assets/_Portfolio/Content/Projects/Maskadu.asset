@@ -22,6 +22,26 @@ MonoBehaviour:
   gallery:
   - image: {fileID: 21300000, guid: 2371ea13a7a11b648919c1902ada3de6, type: 3}
     caption: The logo
+  - image: {fileID: 21300000, guid: 68dc049a92630ef4497b0f5b1d44f221, type: 3}
+    caption: Mask 9
+  - image: {fileID: 21300000, guid: 3b3051159b8502f4cbccd9180e07c5ac, type: 3}
+    caption: Mask 10
+  - image: {fileID: 21300000, guid: 6d1088c5530436e41b7c411d42a90308, type: 3}
+    caption: Mask 1
+  - image: {fileID: 21300000, guid: 971cfefbb2902ab4080fb7aeb8bd92db, type: 3}
+    caption: Mask 2
+  - image: {fileID: 21300000, guid: 07fd33bf2fd52a541a660ae0df3a2e3d, type: 3}
+    caption: Mask 3
+  - image: {fileID: 21300000, guid: a4a5bb6a656c1bc4094a189203b09fed, type: 3}
+    caption: Mask 4
+  - image: {fileID: 21300000, guid: ec5674b3667a46341ab51321a68778fd, type: 3}
+    caption: Mask 5
+  - image: {fileID: 21300000, guid: af3e32722966179419681d76047aef3d, type: 3}
+    caption: Mask 6
+  - image: {fileID: 21300000, guid: 169da81a448276f428827c6ce93b3f98, type: 3}
+    caption: Mask 7
+  - image: {fileID: 21300000, guid: d588c408568bcb948826d23018f6e12b, type: 3}
+    caption: Mask 8
   explodedView: {fileID: 0}
   explodedCaption: 
   challenge: 
