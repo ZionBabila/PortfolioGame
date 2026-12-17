@@ -141,7 +141,7 @@ namespace Portfolio.Slot
             var layer = overlay.gameObject.AddComponent<Canvas>(); layer.overrideSorting = true; layer.sortingOrder = 120;
             overlay.gameObject.AddComponent<GraphicRaycaster>();
             group = overlay.gameObject.AddComponent<CanvasGroup>(); group.alpha = 0; group.blocksRaycasts = false;
-            overlay.gameObject.AddComponent<Image>().color = new Color(ink.r, ink.g, ink.b, 0.8f);
+            overlay.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.8f); // black dim: ink is the cream text color now
 
             var letter = UIObj("Letter", overlay);
             letterRect = letter;
@@ -155,12 +155,25 @@ namespace Portfolio.Slot
             var v = col.gameObject.AddComponent<VerticalLayoutGroup>();
             v.spacing = 14; v.childControlWidth = v.childControlHeight = true; v.childForceExpandHeight = false;
 
+            var logoSprite = skin ? skin.Get(UISkin.LogoSprite) : null;
+            if (logoSprite) // the logo appears here and nowhere else
+            {
+                var row = UIObj("LogoRow", col);
+                row.gameObject.AddComponent<LayoutElement>().preferredHeight = 120;
+                var rowLayout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+                rowLayout.childAlignment = TextAnchor.UpperLeft; rowLayout.childControlWidth = rowLayout.childControlHeight = false;
+                rowLayout.childForceExpandWidth = rowLayout.childForceExpandHeight = false;
+                var logoRt = UIObj("Logo", row); logoRt.sizeDelta = new Vector2(275, 120);
+                var logoImg = logoRt.gameObject.AddComponent<Image>();
+                logoImg.sprite = logoSprite; logoImg.preserveAspect = true; logoImg.raycastTarget = false;
+            }
+
             var kicker = Text("Kicker", col, 20, FontStyles.Normal, accent, TextAlignmentOptions.Left, labelFont);
             kicker.text = "WELCOME TO ZION BABILA'S STUDIO"; kicker.characterSpacing = 12;
-            var title = Text("Title", col, 54, FontStyles.Bold, ink, TextAlignmentOptions.Left, typeFont);
+            var title = Text("Title", col, 78, FontStyles.Normal, ink, TextAlignmentOptions.Left, typeFont);
             title.text = "Discover what you need to know.";
             titleText = title;
-            var sub = Text("Sub", col, 30, FontStyles.Normal, soft, TextAlignmentOptions.Left, typeFont);
+            var sub = Text("Sub", col, 28, FontStyles.Normal, soft, TextAlignmentOptions.Left, labelFont);
             sub.text = "Tell me who you are, and the fortune machine will reveal what matters to you.";
 
             var grid = UIObj("Roles", col);
@@ -184,10 +197,10 @@ namespace Portfolio.Slot
             var rt = (RectTransform)go.transform; rt.SetParent(parent, false);
             var r = role;
             go.GetComponent<Button>().onClick.AddListener(() => Pick(r));
-            var name = Text("Name", rt, 34, FontStyles.Bold, ink, TextAlignmentOptions.TopLeft, labelFont);
+            var name = Text("Name", rt, 46, FontStyles.Normal, ink, TextAlignmentOptions.TopLeft, typeFont);
             Stretch(name.rectTransform, 34, 24, 22, 70);
             name.text = Visitor.Title(role);
-            var blurb = Text("Blurb", rt, 22, FontStyles.Normal, soft, TextAlignmentOptions.TopLeft, typeFont);
+            var blurb = Text("Blurb", rt, 22, FontStyles.Normal, soft, TextAlignmentOptions.TopLeft, labelFont);
             Stretch(blurb.rectTransform, 34, 24, 78, 14);
             blurb.text = Visitor.Blurb(role);
             if (skin) StampButton.Apply(go, skin, index, paperBacking: true); else go.GetComponent<Image>().color = new Color(0.97f, 0.96f, 0.92f);

@@ -64,7 +64,23 @@ namespace Portfolio.EditorTools
                 sprites.Add(AssetDatabase.LoadAssetAtPath<Sprite>(path));
             }
 
-            var kept = skin.sprites.Where(s => s && !made.ContainsKey(s.name)).ToList();
+            // The logo is made by Tools/restyle/make_logo.py (it needs the brand folder), so it is only imported here.
+            var logoPath = $"{Dir}/{UISkin.LogoSprite}.png";
+            Sprite logo = null;
+            if (File.Exists(logoPath))
+            {
+                AssetDatabase.ImportAsset(logoPath, ImportAssetOptions.ForceUpdate);
+                var li = (TextureImporter)AssetImporter.GetAtPath(logoPath);
+                li.textureType = TextureImporterType.Sprite; li.spriteImportMode = SpriteImportMode.Single;
+                li.alphaIsTransparency = true; li.mipmapEnabled = false; li.textureCompression = TextureImporterCompression.Uncompressed;
+                li.filterMode = FilterMode.Bilinear; li.maxTextureSize = 2048;
+                li.SaveAndReimport();
+                logo = AssetDatabase.LoadAssetAtPath<Sprite>(logoPath);
+            }
+            else Debug.LogWarning("[Portfolio] Restyle skin: " + logoPath + " is missing (run Tools/restyle/make_logo.py).");
+
+            var kept = skin.sprites.Where(s => s && !made.ContainsKey(s.name) && s.name != UISkin.LogoSprite).ToList();
+            if (logo) kept.Add(logo);
             kept.AddRange(sprites);
             skin.SetSprites(kept);
             EditorUtility.SetDirty(skin);

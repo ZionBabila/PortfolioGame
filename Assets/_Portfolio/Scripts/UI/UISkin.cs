@@ -14,6 +14,9 @@ namespace Portfolio
     {
         public List<Sprite> sprites = new();
 
+        /// <summary>The intro-screen logo (cream ink, yellow drop). Not in RequiredSprites: only VisitorSelect uses it.</summary>
+        public const string LogoSprite = "Babilanur_Logo";
+
         /// <summary>The sprite names the scripts ask for by layer name. The restyle builder must supply every one.</summary>
         public static readonly string[] RequiredSprites =
         {
