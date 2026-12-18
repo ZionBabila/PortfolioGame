@@ -1,3 +1,6 @@
+@font-face { font-family: "Amatic SC"; src: url("AmaticSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("WorkSans.ttf") format("truetype"); font-display: swap; }
+
 /* Canvas fills the whole browser window in any orientation (16:9 desktop, 9:16 phone). */
 html, body {
   margin: 0;
@@ -5,8 +8,8 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #73b8e6;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0d0805;
+  font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -21,6 +24,7 @@ html, body {
   outline: none;
 }
 
+/* Same look as the game (UISkin): black with film grain, cream type, brass lines, yellow accent. */
 #loading {
   position: fixed;
   inset: 0;
@@ -28,24 +32,21 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  background: #fcf7ee;
-  color: #141219;
+  gap: 18px;
+  background: #0d0805 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: #efe9dc;
   transition: opacity 0.5s;
 }
 #loading.done { opacity: 0; pointer-events: none; }
-#loading .title { font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
-#loading .hint { font-size: 14px; opacity: 0.6; }
+#loading .title { font-family: "Amatic SC", cursive; font-size: 56px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; }
+#loading .hint { font-size: 13px; color: #b9ad98; letter-spacing: 0.08em; }
+/* A straight line that fades at both ends; the yellow fill runs along it. */
 #loading .bar {
   width: min(320px, 70vw);
-  height: 14px;
-  border: 3px solid #141219;
-  border-radius: 10px;
-  overflow: hidden;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(196, 161, 101, 0.5) 20%, rgba(196, 161, 101, 0.5) 80%, transparent);
 }
-#bar-fill { width: 0; height: 100%; background: #f99e52; transition: width 0.2s; }
+#bar-fill { width: 0; height: 100%; background: #f8d23b; transition: width 0.2s; }
 
 #warning { position: fixed; left: 0; right: 0; top: 0; }
-#warning div { padding: 10px; text-align: center; }
-#warning .warn { background: #ffe680; }
-#warning .error { background: #e0473d; color: #fff; }
+#warning div { padding: 10px; text-align: center; background: #17100b; color: #efe9dc; border-bottom: 2px solid #f8d23b; }

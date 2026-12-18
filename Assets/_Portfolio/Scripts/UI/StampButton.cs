@@ -46,7 +46,7 @@ namespace Portfolio
                 if (!target.GetComponent<Shadow>())
                 {
                     var drop = target.AddComponent<Shadow>();
-                    drop.effectColor = skin.ShadowColor(0.25f);
+                    drop.effectColor = skin.ButtonShadow(0.25f);
                     drop.effectDistance = new Vector2(3, -5);
                 }
                 var frameGo = new GameObject("Stamp", typeof(RectTransform), typeof(Image));
@@ -57,6 +57,7 @@ namespace Portfolio
                 fr.anchorMin = Vector2.zero; fr.anchorMax = Vector2.one;
                 fr.offsetMin = new Vector2(7, 7); fr.offsetMax = new Vector2(-7, -7);
                 s.frame = frameGo.GetComponent<Image>();
+                frameGo.AddComponent<LayoutElement>().ignoreLayout = true;
                 s.frame.raycastTarget = false;
             }
             else s.frame = own;

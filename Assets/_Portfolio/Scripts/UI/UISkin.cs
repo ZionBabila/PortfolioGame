@@ -144,6 +144,9 @@ namespace Portfolio
         /// <summary>Drop shadows under panels are black; the ink token is now the light text color.</summary>
         public Color ShadowColor(float alpha) => new Color(0f, 0f, 0f, alpha);
 
+        /// <summary>A drop shadow that fades with the buttons: a see-through button must not show a blurry shadow behind it.</summary>
+        public Color ButtonShadow(float alpha) => ShadowColor(alpha * Mathf.Clamp01(buttonOpacity));
+
         void OnValidate() => byName = null;
     }
 }

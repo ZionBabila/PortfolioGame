@@ -32,6 +32,28 @@ namespace Portfolio.Slot
                 spot.hitbox = box;
             }
             spot.AddTag();
+            Recolor(go.GetComponent<Renderer>());
+        }
+
+        /// <summary>
+        /// The studio machine in the new palette: orange accents and brass become yellow, the charcoal body black. It recolors
+        /// this renderer's own material copies, so the room materials other objects share stay as they are.
+        /// </summary>
+        static void Recolor(Renderer r)
+        {
+            if (!r) return;
+            var yellow = new Color32(0xF8, 0xD2, 0x3B, 255);
+            var black = new Color32(0x17, 0x12, 0x0E, 255);
+            var mats = r.materials;
+            foreach (var m in mats)
+            {
+                if (!m) continue;
+                Color? c = m.name.StartsWith("M_Accent") || m.name.StartsWith("M_Brass") ? yellow
+                         : m.name.StartsWith("M_MachineSteel") ? black : (Color?)null;
+                if (c == null) continue;
+                foreach (var prop in new[] { "_BaseColor", "_Color" }) if (m.HasProperty(prop)) m.SetColor(prop, c.Value);
+            }
+            r.materials = mats;
         }
 
         TMP_Text tag;

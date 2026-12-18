@@ -18,14 +18,13 @@ MonoBehaviour:
   body: WebGL builds of games I made. Each link opens the game in a new tab.
   image: {fileID: 0}
   accent: {r: 0.45, g: 0.78, b: 0.45, a: 1}
-  links:
-  - label: "Kaa\u2019s Journey Back"
-    url: https://zionbabila.itch.io/kaas-journey-back
+  links: []
   projects:
   - {fileID: 11400000, guid: 8081a83924e5c0449bbb9b90074b5642, type: 2}
   - {fileID: 11400000, guid: 3e229ecd71946504593a907ebac5cfac, type: 2}
   - {fileID: 11400000, guid: c8af2ee5c90813c4e8a2b06948cd0994, type: 2}
   - {fileID: 11400000, guid: 7b8f2cb2f15b714499fba65b0bc9020f, type: 2}
   - {fileID: 11400000, guid: e5be73e29669bb3429b03816f9b8a266, type: 2}
+  - {fileID: 11400000, guid: b37da8780c4f7714a9bf5e802370f786, type: 2}
   locked: 0
   variants: []

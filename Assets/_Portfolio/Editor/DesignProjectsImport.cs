@@ -214,6 +214,15 @@ namespace Portfolio.EditorTools
                 captions = { ["g1"] = "The opening image" },
                 links = new[] { ("Play on itch.io", "https://zionbabila.itch.io/chatbakerhiddenobject") },
             },
+            new Seed
+            {
+                key = "KaasJourneyBack", title = "Kaa\u2019s Journey Back", station = "02_Games",
+                tagline = "A game of mine you can play in the browser, starring a very green snake.",
+                category = "Game · WebGL",
+                accent = new Color32(110, 170, 70, 255),
+                captions = { ["g1"] = "The snake" },
+                links = new[] { ("Play on itch.io", "https://zionbabila.itch.io/kaas-journey-back") },
+            },
         };
 
         [MenuItem("Portfolio/Content/Import Design Projects")]

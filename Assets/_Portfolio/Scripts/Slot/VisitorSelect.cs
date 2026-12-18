@@ -129,10 +129,19 @@ namespace Portfolio.Slot
             var hb = new GameObject("Visiting As", typeof(RectTransform), typeof(Image), typeof(Button));
             hb.layer = gameObject.layer;
             var hrt = (RectTransform)hb.transform; hrt.SetParent(root, false);
-            hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0, 0); hrt.anchoredPosition = new Vector2(24, 192); hrt.sizeDelta = new Vector2(360, 70);
+            hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0, 0); hrt.anchoredPosition = new Vector2(24, 192); 
             hb.GetComponent<Button>().onClick.AddListener(Show);
             hudText = Text("Text", hrt, 22, FontStyles.Normal, accent, TextAlignmentOptions.Center, labelFont);
-            Stretch(hudText.rectTransform, 12, 12, 0, 0); hudText.textWrappingMode = TextWrappingModes.NoWrap;
+            var lay = hb.AddComponent<HorizontalLayoutGroup>();
+            lay.padding = new RectOffset(24, 24, 0, 0);
+            lay.childAlignment = TextAnchor.MiddleCenter;
+            lay.childControlWidth = true; lay.childControlHeight = true;
+            lay.childForceExpandWidth = false; lay.childForceExpandHeight = true;
+            var fit = hb.AddComponent<ContentSizeFitter>();
+            fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            fit.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+            hrt.sizeDelta = new Vector2(0, 70); // the width now follows the text, the height stays 70
+            hudText.textWrappingMode = TextWrappingModes.NoWrap;
             if (skin) StampButton.Apply(hb, skin, 2, paperBacking: true); else hb.GetComponent<Image>().color = paper;
             hudText.transform.SetAsLastSibling();
 

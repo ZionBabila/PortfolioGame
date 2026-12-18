@@ -64,6 +64,7 @@ MonoBehaviour:
   body: {fileID: 21300000, guid: dff9bbda91903904182540b690445b8c, type: 3}
   window: {fileID: 21300000, guid: 751a88196f2f8394884f8cc987ee6dc9, type: 3}
   lever: {fileID: 21300000, guid: 3fc08e6198c449b4cba1e16fc2581fc3, type: 3}
+  leverPulled: {fileID: 21300000, guid: d88feb0d1ecd4064aafc263ba70a40d3, type: 3}
   energyIcon: {fileID: 21300000, guid: bf4c581aba4f58e46aaf8d767111eb9a, type: 3}
   pullSound: {fileID: 8300000, guid: d15814d548a38f344859090406a6aa3b, type: 3}
   tickSound: {fileID: 8300000, guid: 3b28ee1de98877640946ac9e75fa381d, type: 3}

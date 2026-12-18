@@ -27,7 +27,7 @@ namespace Portfolio
         string url;
         Action onClick;
 
-        float restTilt, tilt, lift, playScale = 1f, shadowGrow;
+        float restTilt, tilt, lift, playScale = 1f, shadowGrow, shadowOpacity = 1f;
         float dealDelay, dealP, tearP = -1f;
         bool over;
 
@@ -85,6 +85,7 @@ namespace Portfolio
             scaled.sizeDelta = DesignSize;
             scaled.localScale = new Vector3(Scale, Scale, 1f);
 
+            t.shadowOpacity = Mathf.Clamp01(skin.buttonOpacity);
             t.shadow = Img("Shadow", scaled, skin.Get("Ticket_Shadow"));
             Stretch(t.shadow.rectTransform, -8, -8, -2, -16);
 
@@ -247,7 +248,7 @@ namespace Portfolio
             var sr = shadow.rectTransform;
             sr.localScale = Vector3.one * (1f + 0.05f * shadowGrow);
             sr.localRotation = body.localRotation;
-            shadow.color = new Color(1, 1, 1, (0.75f + 0.25f * shadowGrow) * bodyGroup.alpha);
+            shadow.color = new Color(1, 1, 1, (0.75f + 0.25f * shadowGrow) * bodyGroup.alpha * shadowOpacity);
         }
 
         // ---------- Helpers ----------

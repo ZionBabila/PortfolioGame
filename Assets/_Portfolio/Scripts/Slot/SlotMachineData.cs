@@ -47,6 +47,7 @@ namespace Portfolio.Slot
         public Sprite body;
         public Sprite window;
         public Sprite lever;
+        [Tooltip("The lever pulled toward the player, shown while a spin starts.")] public Sprite leverPulled;
         public Sprite energyIcon;
 
         [Header("Sound (synthesized by Art/Audio/tools/slot_sfx.py)")]

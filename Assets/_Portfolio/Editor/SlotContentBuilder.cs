@@ -102,7 +102,7 @@ namespace Portfolio.EditorTools
             bool fresh = !data;
             if (fresh) { data = ScriptableObject.CreateInstance<SlotMachineData>(); AssetDatabase.CreateAsset(data, AssetPath); }
 
-            data.body = S("Slot_Body"); data.window = S("Slot_Window"); data.lever = S("Slot_Lever"); data.energyIcon = S("Slot_Energy");
+            data.body = S("Slot_Body"); data.window = S("Slot_Window"); data.lever = S("Slot_Lever"); data.leverPulled = S("Slot_LeverPulled"); data.energyIcon = S("Slot_Energy");
             AudioClip A(string n) => AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/_Portfolio/Audio/Slot/{n}.wav");
             data.pullSound = A("Slot_Pull"); data.tickSound = A("Slot_Tick"); data.stopSound = A("Slot_Stop");
             data.winSound = A("Slot_Win"); data.emptySound = A("Slot_Empty"); data.catchSound = A("Slot_Catch");

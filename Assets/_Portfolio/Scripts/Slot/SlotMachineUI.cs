@@ -14,7 +14,7 @@ namespace Portfolio.Slot
     /// </summary>
     public class SlotMachineUI : MonoBehaviour
     {
-        const float Step = 150f;                 // one icon step on a reel (UI px)
+        float Step = 126f, cellSize = 68f;        // one icon step on a reel, and the icon size (UI px): set from the reel face
         static SlotMachineUI instance;
         public static bool IsOpen => instance && instance.open;
 
@@ -31,6 +31,7 @@ namespace Portfolio.Slot
         AudioSource sfx;
         CanvasGroup group;
         RectTransform machine, lever, reveal, factsCard, sheet;
+        Image leverImg;
         readonly Reel[] reels = new Reel[3];
         TMP_Text energyText, hintText, revealTitle, revealBody, factsText, headTitle, headSub;
         Image revealIcon;
@@ -205,11 +206,12 @@ namespace Portfolio.Slot
 
         IEnumerator LeverPull()
         {
-            // Seen from the front, a lever pulled toward you foreshortens: squash it down, then spring back.
-            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.16f) { lever.localScale = new Vector3(1, Mathf.Lerp(1, 0.45f, t), 1); yield return null; }
-            yield return new WaitForSecondsRealtime(0.08f);
-            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.4f) { lever.localScale = new Vector3(1, Mathf.LerpUnclamped(0.45f, 1f, UIEase.OutBack(t, 2.2f)), 1); yield return null; }
-            lever.localScale = Vector3.one;
+            // The lever swings toward the player: swap to the pulled picture (wider, it reaches across the cabinet), hold, swap back.
+            if (!data.leverPulled) { yield break; }
+            var rest = lever.sizeDelta;
+            leverImg.sprite = data.leverPulled; lever.sizeDelta = new Vector2(240, rest.y);
+            yield return new WaitForSecondsRealtime(0.35f);
+            leverImg.sprite = data.lever; lever.sizeDelta = rest;
         }
 
         IEnumerator Type(TMP_Text t, string text)
@@ -237,7 +239,7 @@ namespace Portfolio.Slot
         void RefreshAll()
         {
             if (!energyText) return;
-            energyText.text = $"ENERGY  <size=150%>{Energy.Amount}</size>";
+            energyText.text = $"<size=48%><cspace=0.12em><color=#B9AD98>ENERGY</color></cspace></size>  {Energy.Amount}";
             var role = Visitor.Current;
             headSub.text = role == VisitorRole.Neutral || !Visitor.Chosen
                 ? "Line up three of a kind and I'll tell you something about me."
@@ -317,10 +319,10 @@ namespace Portfolio.Slot
             {
                 var win = UIObj("Reel " + (i + 1), machine);
                 win.anchorMin = win.anchorMax = new Vector2(0, 1); win.pivot = new Vector2(0.5f, 0.5f);
-                win.sizeDelta = new Vector2(132, 185);
-                win.anchoredPosition = new Vector2(108 + i * 135, -265);
-                var face = UIObj("Face", win); Stretch(face, 11, 11, 11, 11);
-                Img(face, null, new Color32(244, 238, 226, 255)).raycastTarget = false;
+                win.sizeDelta = new Vector2(71, 126); // the reel faces of the rendered cabinet (Slot_Body)
+                win.anchoredPosition = new Vector2(109.5f + i * 77.5f, -316);
+                var face = UIObj("Face", win); Stretch(face, 0, 0, 0, 0);
+                Img(face, null, new Color32(23, 18, 14, 255)).raycastTarget = false; // black, so the cream and yellow icons read
                 face.gameObject.AddComponent<RectMask2D>();
                 var strip = UIObj("Strip", face);
                 strip.anchorMin = strip.anchorMax = strip.pivot = new Vector2(0.5f, 0.5f); strip.sizeDelta = Vector2.zero;
@@ -331,9 +333,13 @@ namespace Portfolio.Slot
                 Img(frame, data.window, Color.white).raycastTarget = false;
             }
 
-            energyText = Label("Energy", machine, 30, FontStyles.Bold, accent, TextAlignmentOptions.Center, typeFont);
-            var et = energyText.rectTransform; et.anchorMin = et.anchorMax = new Vector2(0.5f, 1); et.sizeDelta = new Vector2(360, 60); et.anchoredPosition = new Vector2(-10, -470);
-            var bolt = UIObj("Bolt", machine); bolt.anchorMin = bolt.anchorMax = new Vector2(0.5f, 1); bolt.sizeDelta = new Vector2(48, 48); bolt.anchoredPosition = new Vector2(-150, -470);
+            // A clean black plate over the cabinet's grainy display, so the readout has full contrast.
+            var plate = UIObj("Energy Plate", machine);
+            plate.anchorMin = plate.anchorMax = new Vector2(0.5f, 1); plate.sizeDelta = new Vector2(200, 42); plate.anchoredPosition = new Vector2(-70.5f, -471);
+            Img(plate, null, new Color32(14, 11, 8, 235)).raycastTarget = false;
+            energyText = Label("Energy", machine, 46, FontStyles.Normal, accent, TextAlignmentOptions.Center, typeFont);
+            energyText.textWrappingMode = TextWrappingModes.NoWrap; var et = energyText.rectTransform; et.anchorMin = et.anchorMax = new Vector2(0.5f, 1); et.sizeDelta = new Vector2(160, 60); et.anchoredPosition = new Vector2(-47, -471);
+            var bolt = UIObj("Bolt", machine); bolt.anchorMin = bolt.anchorMax = new Vector2(0.5f, 1); bolt.sizeDelta = new Vector2(38, 38); bolt.anchoredPosition = new Vector2(-150, -471);
             Img(bolt, data.energyIcon, Color.white);
 
             hintText = Label("Hint", machine, 24, FontStyles.Italic, soft, TextAlignmentOptions.Center, typeFont);
@@ -342,14 +348,14 @@ namespace Portfolio.Slot
             // Lever: tap (or click) to pull.
             lever = UIObj("Lever", machine);
             lever.anchorMin = lever.anchorMax = new Vector2(1, 0.5f); lever.pivot = new Vector2(0.5f, 0.05f);
-            lever.sizeDelta = new Vector2(80, 310); lever.anchoredPosition = new Vector2(48, -60);
-            var leverImg = Img(lever, data.lever, Color.white);
+            lever.sizeDelta = new Vector2(80, 310); lever.anchoredPosition = new Vector2(-49, -63);
+            leverImg = Img(lever, data.lever, Color.white);
             leverImg.preserveAspect = false;
             var lb = lever.gameObject.AddComponent<Button>(); lb.targetGraphic = leverImg; lb.transition = Selectable.Transition.None;
             lb.onClick.AddListener(Pull);
             // The whole reel bay is a big tap target too (mobile thumbs).
             var bay = UIObj("Tap Reels", machine); bay.anchorMin = bay.anchorMax = new Vector2(0, 1); bay.pivot = new Vector2(0, 1);
-            bay.sizeDelta = new Vector2(420, 220); bay.anchoredPosition = new Vector2(40, -155);
+            bay.sizeDelta = new Vector2(260, 160); bay.anchoredPosition = new Vector2(60, -236);
             var bayImg = Img(bay, null, new Color(0, 0, 0, 0));
             var bb = bay.gameObject.AddComponent<Button>(); bb.targetGraphic = bayImg; bb.transition = Selectable.Transition.None; bb.onClick.AddListener(Pull);
             bay.SetAsLastSibling(); // on top of the reels, so a tap anywhere on them pulls
@@ -441,7 +447,7 @@ namespace Portfolio.Slot
         Image Cell(RectTransform strip)
         {
             var c = UIObj("Icon", strip);
-            c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f); c.sizeDelta = new Vector2(104, 104);
+            c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f); c.sizeDelta = new Vector2(cellSize, cellSize);
             var img = c.gameObject.AddComponent<Image>(); img.preserveAspect = true; img.raycastTarget = false;
             return img;
         }

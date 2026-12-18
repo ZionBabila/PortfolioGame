@@ -36,5 +36,19 @@ namespace Portfolio.EditorTools.Tests
             StringAssert.Contains("BG_Card", ticket);
             StringAssert.Contains("skin.ButtonTint", ticket);                   // project / game cards and the PLAY pill
         }
+
+        [Test]
+        public void ButtonShadow_FadesWithTheButtons()
+        {
+            var skin = ScriptableObject.CreateInstance<UISkin>();
+            skin.buttonOpacity = 0.5f;
+            Assert.AreEqual(0.25f, skin.ButtonShadow(0.5f).a, 0.0001f);
+            skin.buttonOpacity = 0f;
+            Assert.AreEqual(0f, skin.ButtonShadow(0.5f).a);
+            var stamp = File.ReadAllText(Scripts + "/UI/StampButton.cs");
+            StringAssert.Contains("skin.ButtonShadow(", stamp);
+            StringAssert.Contains("skin.ButtonShadow(", File.ReadAllText(Scripts + "/World/PaperTag.cs"));
+            StringAssert.Contains("shadowOpacity", File.ReadAllText(Scripts + "/UI/TicketCard.cs"));
+        }
     }
 }
