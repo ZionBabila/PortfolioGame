@@ -35,6 +35,13 @@ namespace Portfolio
         public Color accent = new Color32(0xF8, 0xD2, 0x3B, 255);
         public Color brass = new Color32(0xC4, 0xA1, 0x65, 255);
 
+        [Header("Buttons")]
+        [Range(0f, 1f), Tooltip("Opacity of every button's black background (main buttons, project and game cards, PLAY pills). 1 = solid black, 0.6 is the current look.")]
+        public float buttonOpacity = 0.6f; // 0.6 is the value Zion chose by hand
+
+        /// <summary>White with the button opacity as alpha: the tint every button background image gets.</summary>
+        public Color ButtonTint => new Color(1f, 1f, 1f, Mathf.Clamp01(buttonOpacity));
+
         [Header("Type (filled by Portfolio → UI → Set Up Restyle Fonts)")]
         [Tooltip("Amatic SC: station titles, sub headlines, ticket titles, chips.")]
         public TMP_FontAsset title;

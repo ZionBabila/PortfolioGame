@@ -67,6 +67,7 @@ MonoBehaviour:
   inkSoft: {r: 0.7254902, g: 0.6784314, b: 0.59607846, a: 1}
   accent: {r: 0.972549, g: 0.8235294, b: 0.23137255, a: 1}
   brass: {r: 0.76862746, g: 0.6313726, b: 0.39607844, a: 1}
+  buttonOpacity: 0.422
   title: {fileID: 11400000, guid: 4a0c67e50aed63f469c8e12d7cad1611, type: 2}
   body: {fileID: 11400000, guid: eefd7eb1bbd0f3b4ca247600e1487853, type: 2}
   typewriter: {fileID: 11400000, guid: 47c77b4db1021ef4cb8a0f1fd17ee794, type: 2}

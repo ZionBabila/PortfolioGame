@@ -92,7 +92,7 @@ namespace Portfolio
             Stretch(t.body);
             t.bodyGroup = t.body.gameObject.AddComponent<CanvasGroup>();
 
-            Stretch(Img("BG_Card", t.body, skin.Get("BG_Card")).rectTransform);
+            var cardBg = Img("BG_Card", t.body, skin.Get("BG_Card")); cardBg.color = skin.ButtonTint; Stretch(cardBg.rectTransform);
 
             var area = Img("Art_Area", t.body, skin.Get("Art_Area")).rectTransform;
             area.GetComponent<Image>().color = tint;
@@ -126,7 +126,7 @@ namespace Portfolio
 
             t.playNormal = skin.Get("Ticket_Play_Normal");
             t.playPressed = skin.Get("Ticket_Play_Pressed");
-            t.play = Img("Btn_Play", t.body, t.playNormal);
+            t.play = Img("Btn_Play", t.body, t.playNormal); t.play.color = skin.ButtonTint;
             var pr = t.play.rectTransform;
             pr.anchorMin = pr.anchorMax = pr.pivot = new Vector2(1, 0);
             t.play.SetNativeSize();

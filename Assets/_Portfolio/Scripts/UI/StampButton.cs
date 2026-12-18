@@ -42,7 +42,7 @@ namespace Portfolio
             {
                 own.sprite = skin.Sliced("BG_Paper", 48);
                 own.type = Image.Type.Sliced;
-                own.color = Color.white;
+                own.color = skin.ButtonTint;
                 if (!target.GetComponent<Shadow>())
                 {
                     var drop = target.AddComponent<Shadow>();
@@ -70,7 +70,7 @@ namespace Portfolio
             if (s.frame)
             {
                 s.frame.type = Image.Type.Sliced;
-                s.frame.color = Color.white;
+                s.frame.color = skin.ButtonTint;
             }
             if (target.TryGetComponent<Button>(out var b)) b.transition = Selectable.Transition.None;
             s.Refresh();
